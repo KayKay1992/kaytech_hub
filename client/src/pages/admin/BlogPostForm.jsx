@@ -85,6 +85,7 @@ export default function BlogPostForm() {
         <label>
           Content
           <textarea name="content" rows={12} value={form.content} onChange={handleChange} required />
+          <span className="form-hint">Supports Markdown: ## heading, ### subheading, **bold**, [link text](url)</span>
         </label>
 
         <label>

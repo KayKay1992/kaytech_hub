@@ -122,6 +122,7 @@ Read-only `AuditLog` (actor, action_type, target_type/id, details, timestamp) re
 - Certificates are placeholder PDFs for now (name, course, date only) — no template design work until after launch.
 - Attendance is marked per physical class session, not weekly.
 - Use Mongoose `ref` for relationships (e.g. `Enrollment.cohort_id` references a `Cohort` document) — don't duplicate data across collections.
+- Google Ads tag (AW-18611995281) lives in client/index.html — do not remove or duplicate.
 
 ## Environment variables (expected in `.env`, never commit this file)
 ```

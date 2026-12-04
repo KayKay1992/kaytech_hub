@@ -31,6 +31,17 @@ const escapeHtml = (value = '') => String(value)
 
 const truncate = (value = '', max = 160) => (value.length > max ? `${value.slice(0, max - 3)}...` : value);
 
+// Blog content is Markdown — strip the syntax so previews read as plain text.
+const stripMarkdown = (value = '') => String(value)
+  .replace(/```[\s\S]*?```/g, ' ')
+  .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
+  .replace(/^\s{0,3}#{1,6}\s+/gm, '')
+  .replace(/^\s*>\s?/gm, '')
+  .replace(/^\s*([-*+]|\d+[.)])\s+/gm, '')
+  .replace(/(\*\*|__|~~|`)/g, '')
+  .replace(/\s+/g, ' ')
+  .trim();
+
 const renderPreviewHtml = ({ title, description, image, type, url }) => `<!doctype html>
 <html lang="en">
 <head>
@@ -103,7 +114,7 @@ const socialPreviewMiddleware = async (req, res, next) => {
     if (!post) return next();
     return res.send(renderPreviewHtml({
       title: `${post.title} | ${SITE_NAME}`,
-      description: truncate(post.content),
+      description: truncate(stripMarkdown(post.content)),
       image: post.image_url || fallbackImage,
       type: 'article',
       url: pageUrl,

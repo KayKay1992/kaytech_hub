@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Bot, Send, User } from 'lucide-react';
-import ReactMarkdown from 'react-markdown';
+import MarkdownContent from '../common/MarkdownContent';
 import api from '../../api/axios';
 
 // Shared chat UI for both the Student "AI Tutor" and Instructor "AI Lesson
@@ -72,9 +72,7 @@ export default function ChatInterface({ placeholder, emptyMessage }) {
               </span>
               <div className="assistant-bubble__content">
                 {m.role === 'assistant' ? (
-                  <div className="assistant-markdown">
-                    <ReactMarkdown>{m.content}</ReactMarkdown>
-                  </div>
+                  <MarkdownContent className="assistant-markdown">{m.content}</MarkdownContent>
                 ) : (
                   <p>{m.content}</p>
                 )}

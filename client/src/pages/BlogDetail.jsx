@@ -3,6 +3,16 @@ import { useParams, Link } from 'react-router-dom';
 import api from '../api/axios';
 import SEO from '../components/common/SEO';
 import Reveal from '../components/common/Reveal';
+import MarkdownContent from '../components/common/MarkdownContent';
+import { excerpt, normalizeLineBreaks, stripMarkdown } from '../utils/blogMarkdown';
+
+// Section headings fade/slide up as they scroll in (Reveal already falls back
+// to a static element under prefers-reduced-motion). `node` is react-markdown's
+// AST node — strip it so it isn't forwarded to the DOM.
+const blogComponents = {
+  h2: ({ node, ...props }) => <Reveal as="h2" {...props} />,
+  h3: ({ node, ...props }) => <Reveal as="h3" {...props} />,
+};
 
 export default function BlogDetail() {
   const { id } = useParams();
@@ -31,9 +41,8 @@ export default function BlogDetail() {
     );
   }
 
-  const metaDescription = post.content.length > 160
-    ? `${post.content.slice(0, 157)}...`
-    : post.content;
+  const metaDescription = excerpt(post.content, 160);
+  const readMinutes = Math.max(1, Math.round(stripMarkdown(post.content).split(' ').length / 200));
 
   return (
     <section className="section">
@@ -50,7 +59,8 @@ export default function BlogDetail() {
         <div className="course-hero__body">
           <Link to="/blog" className="btn btn--ghost course-detail__back">&larr; All Posts</Link>
 
-          <h1 className="course-hero__title">{post.title}</h1>
+          <span className="blog-post__eyebrow">{`// blog · ${readMinutes} min read`}</span>
+          <h1 className="course-hero__title blog-post__title">{post.title}</h1>
           <p className="payments-muted">
             {post.author_id?.name || 'KayTech Hub'} · {new Date(post.published_at).toLocaleDateString()}
           </p>
@@ -59,11 +69,11 @@ export default function BlogDetail() {
 
       <div className="course-layout">
         <div className="course-layout__main">
-          <Reveal as="div" className="course-section" delay={0.1}>
-            {post.content.split('\n').filter(Boolean).map((paragraph, i) => (
-              <p key={i}>{paragraph}</p>
-            ))}
-          </Reveal>
+          <div className="course-section blog-post__body">
+            <MarkdownContent className="blog-prose" components={blogComponents}>
+              {normalizeLineBreaks(post.content)}
+            </MarkdownContent>
+          </div>
         </div>
       </div>
     </section>
