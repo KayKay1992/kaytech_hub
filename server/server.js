@@ -51,6 +51,7 @@ const adminCorporateRoutes = require('./routes/adminCorporateRoutes');
 const graduateJobRoutes = require('./routes/graduateJobRoutes');
 const adminAuditLogRoutes = require('./routes/adminAuditLogRoutes');
 const adminGraduateJobRoutes = require('./routes/adminGraduateJobRoutes');
+const { ALLOWED_ORIGINS } = require('./config/site');
 
 const app = express();
 
@@ -61,10 +62,9 @@ require('./jobs/paymentReminderCron');
 // instead of the reverse proxy's IP once deployed (Render, Railway, etc.).
 app.set('trust proxy', 1);
 
-// FRONTEND_URL is the deployed client's origin (e.g. https://kaytechhub.com).
-// Also allow common localhost dev ports so local frontend dev keeps working
-// regardless of which origin is set in production.
-const allowedOrigins = [process.env.FRONTEND_URL, 'http://localhost:5173', 'http://localhost:3000'].filter(Boolean);
+// Allowed origins (kaytech.lt + www, FRONTEND_URL, CORS_ORIGINS extras,
+// localhost dev ports) are built in config/site.js.
+const allowedOrigins = ALLOWED_ORIGINS;
 app.use(cors({
   origin: (origin, callback) => {
     // No origin = same-origin/non-browser request (curl, server-to-server, health checks).

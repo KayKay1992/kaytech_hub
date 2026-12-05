@@ -5,6 +5,7 @@ const InviteCode = require('../models/InviteCode');
 const PasswordResetToken = require('../models/PasswordResetToken');
 const { sendPasswordResetEmail } = require('../utils/email');
 const { uploadImage, deleteFile, keyFromUrl } = require('../utils/upload');
+const { SITE_URL } = require('../config/site');
 
 const RESET_TOKEN_TTL_MS = 60 * 60 * 1000; // 1 hour
 
@@ -128,7 +129,7 @@ const forgotPassword = async (req, res) => {
       expires_at: new Date(Date.now() + RESET_TOKEN_TTL_MS),
     });
 
-    const resetUrl = `${process.env.FRONTEND_URL}/reset-password?token=${rawToken}`;
+    const resetUrl = `${SITE_URL}/reset-password?token=${rawToken}`;
     await sendPasswordResetEmail(user.email, resetUrl);
 
     res.json(genericResponse);

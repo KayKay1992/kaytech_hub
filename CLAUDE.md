@@ -123,6 +123,7 @@ Read-only `AuditLog` (actor, action_type, target_type/id, details, timestamp) re
 - Attendance is marked per physical class session, not weekly.
 - Use Mongoose `ref` for relationships (e.g. `Enrollment.cohort_id` references a `Cohort` document) — don't duplicate data across collections.
 - Google Ads tag (AW-18611995281) lives in client/index.html — do not remove or duplicate.
+- Public site URL is https://kaytech.lt (www.kaytech.lt and kaytech-hub.vercel.app 301 to it via client/vercel.json). Never hardcode the domain: server uses `server/config/site.js` (`SITE_URL`, `ALLOWED_ORIGINS` from `FRONTEND_URL`/`CORS_ORIGINS`), client uses `client/src/config/site.js` (`VITE_SITE_URL`). Static files (robots.txt, sitemap.xml, index.html og:image) are the only literal copies.
 
 ## Environment variables (expected in `.env`, never commit this file)
 ```
@@ -133,7 +134,8 @@ R2_SECRET_ACCESS_KEY=
 R2_BUCKET_NAME=
 R2_ENDPOINT_URL=
 RESEND_API_KEY=
-FRONTEND_URL=
+FRONTEND_URL=          # canonical public origin, e.g. https://kaytech.lt (no trailing slash)
+CORS_ORIGINS=          # optional, comma-separated extra allowed origins
 GEMINI_API_KEY=
 ```
 

@@ -15,6 +15,7 @@ const { buildCertificatePdf } = require('../utils/certificatePdf');
 const { sendPaymentConfirmedEmail, sendEnrollmentWelcomeEmail, sendCohortWaitlistOpenEmail } = require('../utils/email');
 const { sendManualReminder } = require('../services/paymentReminderService');
 const { logAction } = require('../utils/auditLog');
+const { SITE_URL } = require('../config/site');
 
 const COURSE_STATUSES = ['draft', 'published', 'archived'];
 const COHORT_STATUSES = ['upcoming', 'active', 'completed'];
@@ -1248,7 +1249,7 @@ const notifyCourseWaitlist = async (req, res) => {
 
     const waitingEntries = await CohortWaitlistEntry.find({ course_id: req.params.courseId, status: 'waiting' });
 
-    const registerUrl = `${process.env.FRONTEND_URL || 'https://kaytechhub.com'}/courses/${req.params.courseId}/register`;
+    const registerUrl = `${SITE_URL}/courses/${req.params.courseId}/register`;
     await Promise.all(waitingEntries.map((entry) => sendCohortWaitlistOpenEmail(entry.email, {
       name: entry.name,
       courseTitle: cohort.course_id?.title || 'your course',

@@ -2,6 +2,8 @@ const Course = require('../models/Course');
 const Service = require('../models/Service');
 const BlogPost = require('../models/BlogPost');
 
+const { SITE_URL } = require('../config/site');
+
 const SITE_NAME = 'KayTech Hub';
 
 // Known social link-preview crawlers. These generally don't execute
@@ -82,8 +84,9 @@ const socialPreviewMiddleware = async (req, res, next) => {
   const blogMatch = req.path.match(BLOG_RE);
   if (!courseMatch && !serviceMatch && !blogMatch) return next();
 
-  const pageUrl = `${req.protocol}://${req.get('host')}${req.originalUrl}`;
-  const fallbackImage = `${req.protocol}://${req.get('host')}/og-image.png`;
+  // Always the canonical domain, whichever host the crawler came in on.
+  const pageUrl = `${SITE_URL}${req.originalUrl}`;
+  const fallbackImage = `${SITE_URL}/og-image.png`;
 
   try {
     if (courseMatch) {

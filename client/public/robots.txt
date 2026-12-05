@@ -4,4 +4,4 @@ Disallow: /student
 Disallow: /instructor
 Allow: /
 
-Sitemap: https://kaytechhub.com/sitemap.xml
+Sitemap: https://kaytech.lt/sitemap.xml

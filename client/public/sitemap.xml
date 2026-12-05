@@ -1,62 +1,62 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://kaytechhub.com/</loc>
+    <loc>https://kaytech.lt/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://kaytechhub.com/about</loc>
+    <loc>https://kaytech.lt/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://kaytechhub.com/courses</loc>
+    <loc>https://kaytech.lt/courses</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://kaytechhub.com/services</loc>
+    <loc>https://kaytech.lt/services</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kaytechhub.com/mentorship</loc>
+    <loc>https://kaytech.lt/mentorship</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kaytechhub.com/space</loc>
+    <loc>https://kaytech.lt/space</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://kaytechhub.com/blog</loc>
+    <loc>https://kaytech.lt/blog</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://kaytechhub.com/events</loc>
+    <loc>https://kaytech.lt/events</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://kaytechhub.com/careers</loc>
+    <loc>https://kaytech.lt/careers</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://kaytechhub.com/contact</loc>
+    <loc>https://kaytech.lt/contact</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://kaytechhub.com/terms</loc>
+    <loc>https://kaytech.lt/terms</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://kaytechhub.com/privacy</loc>
+    <loc>https://kaytech.lt/privacy</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

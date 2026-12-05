@@ -1,10 +1,19 @@
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { Link } from 'react-router-dom';
+import { SITE_HOST } from '../../config/site';
 
 // Hosts whose absolute URLs should be treated as in-app links (rendered as a
-// react-router <Link>, same tab) rather than external ones.
-const INTERNAL_HOSTS = ['kaytech-hub.vercel.app', 'kaytechhub.com', 'www.kaytechhub.com'];
+// react-router <Link>, same tab) rather than external ones. The old hosts stay
+// so links in posts written before the move to kaytech.lt keep working.
+const INTERNAL_HOSTS = [...new Set([
+  SITE_HOST,
+  'kaytech.lt',
+  'www.kaytech.lt',
+  'kaytech-hub.vercel.app',
+  'kaytechhub.com',
+  'www.kaytechhub.com',
+])];
 
 // Returns an in-app path ("/courses/123?x#y") for internal hrefs, or null for
 // anything that should stay a regular anchor (external, mailto:, tel:, #hash).
