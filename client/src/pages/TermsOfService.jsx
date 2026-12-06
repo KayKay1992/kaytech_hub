@@ -89,7 +89,7 @@ export default function TermsOfService() {
         <p>These terms are governed by the laws of the Federal Republic of Nigeria.</p>
 
         <h2>12. Contact Us</h2>
-        <p>Questions about these terms: support@kaytechhub.com / [Phone number to be added].</p>
+        <p>Questions about these terms: hello@kaytech.lt / [Phone number to be added].</p>
       </Reveal>
     </section>
   );

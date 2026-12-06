@@ -7,7 +7,7 @@ import HoneypotField from '../components/common/HoneypotField';
 import api from '../api/axios';
 
 // Placeholder contact details — swap these for the real ones once confirmed.
-const CONTACT_EMAIL = 'hello@kaytechhub.com';
+const CONTACT_EMAIL = 'hello@kaytech.lt';
 const CONTACT_PHONE = '+234 800 000 0000';
 const CONTACT_LOCATION = 'Port Harcourt, Rivers State, Nigeria';
 const MAP_EMBED_SRC = `https://www.google.com/maps?q=${encodeURIComponent(CONTACT_LOCATION)}&output=embed`;

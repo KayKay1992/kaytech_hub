@@ -62,7 +62,7 @@ export default function PrivacyPolicy() {
           <li>Request deletion of your data (subject to legal/record-keeping requirements, e.g. we may need to retain certain financial records)</li>
           <li>Withdraw consent for optional data uses (e.g. featuring your testimonial publicly)</li>
         </ul>
-        <p>To exercise any of these rights, contact us at support@kaytechhub.com.</p>
+        <p>To exercise any of these rights, contact us at hello@kaytech.lt.</p>
 
         <h2>6. Data Retention</h2>
         <p>
@@ -82,7 +82,7 @@ export default function PrivacyPolicy() {
         <p>We may update this policy as KayTech Hub grows. We'll update the "Effective Date" above when changes are made.</p>
 
         <h2>9. Contact Us</h2>
-        <p>Questions about this policy or your data: support@kaytechhub.com / [Phone number to be added].</p>
+        <p>Questions about this policy or your data: hello@kaytech.lt / [Phone number to be added].</p>
       </Reveal>
     </section>
   );
