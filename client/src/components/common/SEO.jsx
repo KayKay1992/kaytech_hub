@@ -1,9 +1,38 @@
+import { useLayoutEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 import { SITE_URL } from '../../config/site';
 
 const SITE_NAME = 'KayTech Hub';
 const DEFAULT_IMAGE = `${SITE_URL}/og-image.png`;
+
+// index.html carries baseline <title>/description/OG tags marked
+// data-static-seo for pages that don't render <SEO>. Under React 19,
+// react-helmet-async 3 just renders its tags and React hoists them into
+// <head>; nothing removes the static copies. That left two <title>s (the
+// browser and Google use the FIRST, i.e. the generic one) and duplicate
+// descriptions. So while any <SEO> is mounted, the static tags are taken out
+// of <head>, and they're restored when the last one unmounts (e.g. navigating
+// to a page without <SEO>, so it still has a title).
+let mountedCount = 0;
+let detachedStaticTags = [];
+
+function useReplaceStaticSeoTags() {
+  useLayoutEffect(() => {
+    mountedCount += 1;
+    if (mountedCount === 1) {
+      detachedStaticTags = Array.from(document.head.querySelectorAll('[data-static-seo]'));
+      detachedStaticTags.forEach((el) => el.remove());
+    }
+    return () => {
+      mountedCount -= 1;
+      if (mountedCount === 0) {
+        detachedStaticTags.forEach((el) => document.head.appendChild(el));
+        detachedStaticTags = [];
+      }
+    };
+  }, []);
+}
 
 // Shared per-page SEO tags (title, meta description, Open Graph) — reuse
 // this on every public page instead of hand-rolling <Helmet> per page.
@@ -15,6 +44,7 @@ export default function SEO({ title, titleOverride, description, image, type = '
   const fullTitle = titleOverride || (title ? `${title} | ${SITE_NAME}` : SITE_NAME);
   // Canonical always points at the primary domain (no query string), so the
   // old vercel.app URL and www.kaytech.lt never compete with kaytech.lt.
+  useReplaceStaticSeoTags();
   const { pathname } = useLocation();
   const canonicalUrl = `${SITE_URL}${pathname === '/' ? '/' : pathname.replace(/\/+$/, '')}`;
   const resolvedImage = image

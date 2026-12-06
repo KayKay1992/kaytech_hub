@@ -1,19 +1,32 @@
 {
-  "redirects": [
+  "routes": [
     {
-      "source": "/:path*",
+      "src": "/(.*)",
       "has": [{ "type": "host", "value": "kaytech-hub.vercel.app" }],
-      "destination": "https://kaytech.lt/:path*",
-      "statusCode": 301
+      "status": 301,
+      "headers": { "Location": "https://kaytech.lt/$1" }
     },
     {
-      "source": "/:path*",
+      "src": "/(.*)",
       "has": [{ "type": "host", "value": "www.kaytech.lt" }],
-      "destination": "https://kaytech.lt/:path*",
-      "statusCode": 301
-    }
-  ],
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+      "status": 301,
+      "headers": { "Location": "https://kaytech.lt/$1" }
+    },
+    {
+      "src": "^/sitemap\\.xml$",
+      "dest": "https://kaytech-hub-api.onrender.com/sitemap.xml"
+    },
+    {
+      "src": "^/(courses|services|mentorship|blog|careers|scholarships)/([a-fA-F0-9]{24})/?$",
+      "has": [{ "type": "header", "key": "user-agent", "value": ".*(Googlebot|Google-InspectionTool|GoogleOther|AdsBot-Google|Mediapartners-Google|Storebot-Google|bingbot|BingPreview|DuckDuckBot|YandexBot|Baiduspider|Applebot|Slurp|facebookexternalhit|Facebot|Twitterbot|LinkedInBot|WhatsApp|TelegramBot|Slackbot|Discordbot|Pinterest|SkypeUriPreview).*" }],
+      "dest": "https://kaytech-hub-api.onrender.com/prerender/$1/$2"
+    },
+    {
+      "src": "^/(courses|services|mentorship|blog|events|space|careers|scholarships)?/?$",
+      "has": [{ "type": "header", "key": "user-agent", "value": ".*(Googlebot|Google-InspectionTool|GoogleOther|AdsBot-Google|Mediapartners-Google|Storebot-Google|bingbot|BingPreview|DuckDuckBot|YandexBot|Baiduspider|Applebot|Slurp|facebookexternalhit|Facebot|Twitterbot|LinkedInBot|WhatsApp|TelegramBot|Slackbot|Discordbot|Pinterest|SkypeUriPreview).*" }],
+      "dest": "https://kaytech-hub-api.onrender.com/prerender/$1"
+    },
+    { "handle": "filesystem" },
+    { "src": "/(.*)", "dest": "/index.html" }
   ]
 }

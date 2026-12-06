@@ -8,6 +8,7 @@ const morgan = require('morgan');
 const multer = require('multer');
 const connectDB = require('./config/db');
 const { socialPreviewMiddleware } = require('./middleware/socialPreview');
+const seoRoutes = require('./routes/seoRoutes');
 
 const authRoutes = require('./routes/authRoutes');
 const uploadRoutes = require('./routes/uploadRoutes');
@@ -126,11 +127,12 @@ app.use('/api', (req, res) => {
   res.status(404).json({ message: 'Route not found' });
 });
 
-// Social link-preview crawlers (Facebook, WhatsApp, Twitter/X, LinkedIn,
-// etc.) don't execute JS, so react-helmet-async's per-page tags never
-// reach them — this hands crawlers hitting a Course/Service/Blog post
-// page a real per-page preview instead. Every other request (browsers,
-// Googlebot) falls straight through unaffected.
+// /sitemap.xml (generated from the DB) and /prerender/* (crawler HTML that
+// client/vercel.json proxies search/social bots to). Not under /api.
+app.use(seoRoutes);
+// Single-server mode only (when this process also serves client/dist):
+// search + social crawlers hitting a public page get the same prerendered
+// HTML. Real visitors fall straight through to the SPA.
 app.use(socialPreviewMiddleware);
 
 // Serve the built React app (single-server deployment: this same process
