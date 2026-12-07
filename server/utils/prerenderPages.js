@@ -116,6 +116,10 @@ const isoDate = (date) => (date ? new Date(date).toISOString() : undefined);
 const absUrl = (pathOrUrl) => (/^https?:\/\//.test(pathOrUrl || '') ? pathOrUrl : `${SITE_URL}${pathOrUrl}`);
 const isObjectId = (id) => mongoose.Types.ObjectId.isValid(id) && String(new mongoose.Types.ObjectId(id)) === id.toLowerCase();
 
+// Blog summary: the admin's excerpt if set, else one generated from the
+// Markdown content (the behaviour before excerpts existed).
+const blogSummary = (post, max = 160) => (post.excerpt && post.excerpt.trim()) || truncate(post.content, max);
+
 // Plain multi-line text (descriptions, requirements) → escaped paragraphs.
 const paragraphs = (text = '') => String(text)
   .split(/\n+/)
@@ -437,7 +441,7 @@ async function blogPage() {
     path: '/blog',
     jsonLd: [breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }])],
     body: `<h1>Blog</h1>
-${cardList(posts.map((p) => ({ title: p.title, href: `/blog/${p._id}`, image: p.image_url, meta: fmtDate(p.published_at), text: truncate(p.content, 200) })))}`,
+${cardList(posts.map((p) => ({ title: p.title, href: `/blog/${p._id}`, image: p.image_url, meta: fmtDate(p.published_at), text: blogSummary(p, 200) })))}`,
   }));
 }
 
@@ -451,7 +455,7 @@ async function blogDetailPage(id) {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: post.title.slice(0, 110),
-    description: truncate(post.content),
+    description: blogSummary(post),
     image: [post.image_url || DEFAULT_IMAGE],
     datePublished: isoDate(post.published_at || post.created_at),
     dateModified: isoDate(post.updated_at || post.published_at),
@@ -463,7 +467,7 @@ async function blogDetailPage(id) {
   };
   return ok(renderDocument({
     title: `${post.title} | ${SITE_NAME}`,
-    description: truncate(post.content),
+    description: blogSummary(post),
     path,
     image: post.image_url,
     type: 'article',

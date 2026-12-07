@@ -4,7 +4,7 @@ import api from '../api/axios';
 import SEO from '../components/common/SEO';
 import Reveal from '../components/common/Reveal';
 import MarkdownContent from '../components/common/MarkdownContent';
-import { excerpt, normalizeLineBreaks, stripMarkdown } from '../utils/blogMarkdown';
+import { postSummary, normalizeLineBreaks, stripMarkdown } from '../utils/blogMarkdown';
 
 // Section headings fade/slide up as they scroll in (Reveal already falls back
 // to a static element under prefers-reduced-motion). `node` is react-markdown's
@@ -41,7 +41,7 @@ export default function BlogDetail() {
     );
   }
 
-  const metaDescription = excerpt(post.content, 160);
+  const metaDescription = postSummary(post, 160);
   const readMinutes = Math.max(1, Math.round(stripMarkdown(post.content).split(' ').length / 200));
 
   return (

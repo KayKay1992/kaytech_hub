@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams, Link } from 'react-router-dom';
 import api from '../../api/axios';
+import { EXCERPT_MAX_LENGTH } from '../../utils/blogMarkdown';
 
-const EMPTY_FORM = { title: '', content: '', status: 'draft' };
+const EMPTY_FORM = { title: '', excerpt: '', content: '', status: 'draft' };
 
 // Full-page create/edit form for a BlogPost — content is a long article
 // body, so this follows the Service/Jobs full-page pattern rather than a modal.
@@ -24,7 +25,7 @@ export default function BlogPostForm() {
     api.get(`/admin/blog/${id}`)
       .then((res) => {
         const post = res.data.post;
-        setForm({ title: post.title, content: post.content, status: post.status });
+        setForm({ title: post.title, excerpt: post.excerpt || '', content: post.content, status: post.status });
         setCurrentImageUrl(post.image_url || '');
       })
       .catch((err) => setError(err.response?.data?.message || 'Failed to load blog post'))
@@ -72,6 +73,22 @@ export default function BlogPostForm() {
         <label>
           Title
           <input type="text" name="title" value={form.title} onChange={handleChange} required />
+        </label>
+
+        <label>
+          Excerpt <span className="form-hint">(optional)</span>
+          <textarea
+            name="excerpt"
+            rows={3}
+            maxLength={EXCERPT_MAX_LENGTH}
+            value={form.excerpt}
+            onChange={handleChange}
+            aria-describedby="blog-excerpt-hint"
+          />
+          <span id="blog-excerpt-hint" className="form-hint form-hint--split">
+            <span>Shown on the blog list and used as the meta description and social preview. Aim for about 150 characters.</span>
+            <span aria-live="polite">{form.excerpt.length}/{EXCERPT_MAX_LENGTH}</span>
+          </span>
         </label>
 
         <label>

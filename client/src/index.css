@@ -3908,7 +3908,12 @@ a:hover { color: var(--color-amber); }
 .blog-post__title {
   font-size: clamp(1.85rem, 1.2rem + 2.6vw, 3rem);
   font-weight: 700;
-  letter-spacing: -0.025em;
+  /* Clash Display's space glyph is only ~0.14em wide; the earlier -0.025em
+     tracking squeezed it to ~0.11em and words visibly ran together. Same
+     light tracking as the base h1, plus word-spacing to bring each space to
+     ~0.25em (measured: 12px at 48px). */
+  letter-spacing: -0.01em;
+  word-spacing: 0.12em;
   line-height: 1.08;
   overflow-wrap: anywhere;
 }
@@ -4086,3 +4091,5 @@ a:hover { color: var(--color-amber); }
   font-size: 0.8rem;
 }
 .courses-seo-link--below { margin: 20px auto 0; }
+.form-hint--split { display: flex; justify-content: space-between; gap: 12px; }
+.form-hint--split > :last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }

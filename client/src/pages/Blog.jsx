@@ -4,7 +4,7 @@ import api from '../api/axios';
 import SEO from '../components/common/SEO';
 import PageHeader from '../components/common/PageHeader';
 import Reveal from '../components/common/Reveal';
-import { excerpt } from '../utils/blogMarkdown';
+import { postSummary } from '../utils/blogMarkdown';
 
 export default function Blog() {
   const [posts, setPosts] = useState([]);
@@ -50,7 +50,7 @@ export default function Blog() {
 
                 <div className="course-card__body">
                   <h3 className="course-card__title">{post.title}</h3>
-                  <p className="course-card__description">{excerpt(post.content, 140)}</p>
+                  <p className="course-card__description">{postSummary(post, 140)}</p>
 
                   <div className="course-card__footer">
                     <span className="payments-muted">{new Date(post.published_at).toLocaleDateString()}</span>

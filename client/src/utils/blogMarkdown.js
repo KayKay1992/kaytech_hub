@@ -59,3 +59,11 @@ export function excerpt(markdown = '', max = 160) {
   const text = stripMarkdown(markdown);
   return text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text;
 }
+
+// A post's summary: the admin-written excerpt when set (max 200 chars, shown
+// whole), otherwise the auto-generated excerpt from the Markdown content.
+// Mirrors blogSummary() in server/utils/prerenderPages.js.
+export const EXCERPT_MAX_LENGTH = 200;
+export function postSummary(post, max = 160) {
+  return post?.excerpt?.trim() || excerpt(post?.content, max);
+}
