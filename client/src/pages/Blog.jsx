@@ -49,7 +49,7 @@ export default function Blog() {
                 </div>
 
                 <div className="course-card__body">
-                  <h3 className="course-card__title">{post.title}</h3>
+                  <h3 className="course-card__title blog-card__title">{post.title}</h3>
                   <p className="course-card__description">{postSummary(post, 140)}</p>
 
                   <div className="course-card__footer">
