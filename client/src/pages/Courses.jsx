@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import api from '../api/axios';
 import SEO from '../components/common/SEO';
 import PageHeader from '../components/common/PageHeader';
@@ -31,6 +32,9 @@ export default function Courses() {
       />
 
       <section className="section section--flush-top">
+        <p className="courses-seo-link">
+          Classes hold in person in Port Harcourt — <Link to="/tech-training-port-harcourt">how our tech training works</Link>.
+        </p>
         {error && <p className="form-error">{error}</p>}
         {loading ? (
           <p>Loading courses...</p>

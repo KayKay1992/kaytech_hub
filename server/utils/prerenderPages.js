@@ -27,6 +27,73 @@ const HOME_DESCRIPTION = 'Practical, job-ready tech courses, business mentorship
 const DURATION_ORDER = ['day', 'week', 'month', 'year'];
 const DURATION_LABEL = { day: 'Daily', week: 'Weekly', month: 'Monthly', year: 'Yearly' };
 
+// "<Course name> Course in Port Harcourt | KayTech Hub", under 60 chars where
+// possible (the brand suffix is dropped first). Mirrors
+// client/src/utils/courseSeoTitle.js — keep the two in sync.
+const courseSeoTitle = (courseTitle = '') => {
+  const name = String(courseTitle).trim();
+  const withCourse = /\bcourse$/i.test(name) ? name : `${name} Course`;
+  const withCity = /port harcourt/i.test(name) ? withCourse : `${withCourse} in Port Harcourt`;
+  const full = `${withCity} | ${SITE_NAME}`;
+  return full.length <= 60 ? full : withCity;
+};
+
+// /tech-training-port-harcourt copy. Mirrors
+// client/src/content/techTrainingPortHarcourt.js — keep the two in sync.
+// A client-side `todo` (unconfirmed fact) is never rendered here: crawlers
+// only ever get confirmed copy, and todos never go into JSON-LD.
+const TECH_TRAINING_PATH = '/tech-training-port-harcourt';
+const TECH_TRAINING_TITLE = 'Tech Training in Port Harcourt';
+const TECH_TRAINING_DESCRIPTION = 'Practical, in-person tech training in Port Harcourt at KayTech Hub — job-ready courses with AI skills built in, real projects and instructor feedback.';
+const TECH_TRAINING_AUDIENCES = [
+  ['Students and recent graduates', 'Build practical, portfolio-ready skills alongside (or straight after) your studies.'],
+  ['Working professionals', 'Add tech and AI skills you can use in your current role, without starting over.'],
+  ['Career changers', 'Start from the level you are at — you tell us your experience when you register.'],
+  ['Teams and organisations', 'Need training for a whole team? Request corporate training tailored to your company.'],
+];
+const TECH_TRAINING_STEPS = [
+  ['Classes in Port Harcourt', 'You learn in physical class sessions at KayTech Hub, in a cohort with other students, and attendance is taken every session.'],
+  ['Practical projects', 'Coding exercises, assignments and real projects, reviewed and graded by your instructor. No passive video lectures.'],
+  ['AI skills in every course', 'Every course bundles AI skills you can use on the job, and students get an AI Tutor in their dashboard for help with concepts.'],
+  ['Support after class', 'Lesson notes and resources in your student dashboard, a Student Forum while you learn, and an Alumni Forum once you finish.'],
+];
+const TECH_TRAINING_FAQS = [
+  {
+    question: 'Where do the classes take place?',
+    answer: 'KayTech Hub is based in Port Harcourt, Rivers State, Nigeria. Message us on WhatsApp or email hello@kaytech.lt for the class location and directions.',
+  },
+  {
+    question: 'Do I need any tech experience before I start?',
+    answer: 'Requirements differ by course, and each course page lists its own requirements. When you register, you tell us your experience level (beginner, intermediate or advanced).',
+  },
+  {
+    question: 'How long are the courses, and when do classes hold?',
+    answer: 'Each course page shows its duration and any upcoming cohorts with their start dates. Classes run Monday to Saturday between 8am and 6pm. Contact us to confirm the days and times for your cohort.',
+  },
+  {
+    question: 'Will I get a certificate?',
+    answer: 'Yes. To earn a certificate, you attend your classes, build a project and defend it. Certificates are issued through your KayTech Hub student dashboard, and certificate holders can join the Alumni Forum and review the course.',
+  },
+  {
+    question: 'How do I pay? Can I pay in installments?',
+    answer: 'Yes, paying in installments is available. The course fee is shown on each course page, and payment is offline, by bank transfer or cash. Open scholarship programs are listed on the Scholarships page.',
+  },
+  {
+    question: 'How are AI skills included?',
+    answer: 'Every course bundles practical AI skills you can use on the job, and enrolled students also get an AI Tutor in their dashboard for help with course concepts.',
+  },
+];
+
+const faqPageLd = (faqs) => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: { '@type': 'Answer', text: f.answer },
+  })),
+});
+
 // ── Small helpers ───────────────────────────────────────────────────────────
 const stripMarkdown = (value = '') => String(value)
   .replace(/```[\s\S]*?```/g, ' ')
@@ -149,7 +216,7 @@ img{max-width:100%;height:auto;border-radius:12px}
 <main>
 ${body}
 </main>
-<footer><p>${SITE_NAME} · Port Harcourt, Rivers State, Nigeria · <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></p></footer>
+<footer><p>${SITE_NAME} · Port Harcourt, Rivers State, Nigeria · <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> · <a href="/tech-training-port-harcourt">Tech Training in Port Harcourt</a></p></footer>
 </body>
 </html>`;
 }
@@ -188,7 +255,7 @@ async function homePage() {
 <p>${escapeHtml(HOME_DESCRIPTION)}</p>
 <h2>Featured courses</h2>
 ${cardList(courses.map((c) => ({ title: c.title, href: `/courses/${c._id}`, image: c.image_url, meta: [c.duration, naira(c.price)].filter(Boolean).join(' · '), text: truncate(c.description, 200) })))}
-<p><a href="/courses">View all courses</a></p>
+<p><a href="/courses">View all courses</a> · <a href="/tech-training-port-harcourt">Tech training in Port Harcourt</a></p>
 <h2>Mentorship programs</h2>
 ${cardList(programs.map((p) => ({ title: p.title, href: `/mentorship/${p._id}`, image: p.image_url, meta: [p.duration, naira(p.price)].filter(Boolean).join(' · '), text: truncate(p.description, 200) })))}
 <p><a href="/mentorship">View all mentorship programs</a></p>
@@ -209,7 +276,7 @@ async function coursesPage() {
     path: '/courses',
     jsonLd: [breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Courses', path: '/courses' }])],
     body: `<h1>Courses</h1>
-<p>Practical, job-ready tech courses — every course bundles real AI skills you can use on the job.</p>
+<p>Practical, job-ready tech courses — every course bundles real AI skills you can use on the job. Classes hold in person in Port Harcourt — <a href="/tech-training-port-harcourt">how our tech training works</a>.</p>
 ${cardList(courses.map((c) => ({ title: c.title, href: `/courses/${c._id}`, image: c.image_url, meta: [c.category, c.duration, naira(c.price)].filter(Boolean).join(' · '), text: truncate(c.description, 220) })))}`,
   }));
 }
@@ -249,7 +316,7 @@ async function courseDetailPage(id) {
   }
 
   return ok(renderDocument({
-    title: `${course.title} | ${SITE_NAME}`,
+    title: courseSeoTitle(course.title),
     description: truncate(course.description),
     path,
     image: course.image_url,
@@ -263,6 +330,33 @@ ${course.curriculum ? `<h2>Curriculum</h2>${paragraphs(course.curriculum)}` : ''
 ${course.requirements ? `<h2>Requirements</h2>${paragraphs(course.requirements)}` : ''}
 ${cohorts.length ? `<h2>Upcoming cohorts</h2><ul>${cohorts.map((c) => `<li>${escapeHtml(c.name)}${c.start_date ? ` — starts ${escapeHtml(fmtDate(c.start_date))}` : ''}</li>`).join('')}</ul>` : ''}
 <p><a href="${path}/register">Register your interest</a></p>`,
+  }));
+}
+
+async function techTrainingPortHarcourtPage() {
+  const courses = await Course.find({ status: 'published' }).sort({ created_at: -1 });
+  const crumbs = [{ name: 'Home', path: '/' }, { name: TECH_TRAINING_TITLE, path: TECH_TRAINING_PATH }];
+  return ok(renderDocument({
+    title: `${TECH_TRAINING_TITLE} | ${SITE_NAME}`,
+    description: TECH_TRAINING_DESCRIPTION,
+    path: TECH_TRAINING_PATH,
+    jsonLd: [faqPageLd(TECH_TRAINING_FAQS), breadcrumbLd(crumbs)],
+    body: `${breadcrumbHtml(crumbs)}
+<h1>${escapeHtml(TECH_TRAINING_TITLE)}</h1>
+<p>Practical, job-ready tech courses taught in person in Port Harcourt — with AI skills built into every course.</p>
+<h2>Who our training is for</h2>
+<ul>${TECH_TRAINING_AUDIENCES.map(([t, d]) => `<li><strong>${escapeHtml(t)}</strong> — ${escapeHtml(d)}</li>`).join('')}</ul>
+<p><a href="/corporate-training">Corporate training for teams</a></p>
+<h2>Courses available in Port Harcourt</h2>
+${cardList(courses.map((c) => ({ title: c.title, href: `/courses/${c._id}`, image: c.image_url, meta: [c.category, c.duration, naira(c.price)].filter(Boolean).join(' · '), text: truncate(c.description, 220) })))}
+<p><a href="/courses">All courses</a></p>
+<h2>How learning works</h2>
+<ul>${TECH_TRAINING_STEPS.map(([t, d]) => `<li><strong>${escapeHtml(t)}</strong> — ${escapeHtml(d)}</li>`).join('')}</ul>
+<h2>Frequently asked questions</h2>
+${TECH_TRAINING_FAQS.map((f) => `<h3>${escapeHtml(f.question)}</h3>
+<p>${escapeHtml(f.answer)}</p>`).join('\n')}
+<h2>Ready to start learning in Port Harcourt?</h2>
+<p>Choose a course above and register your interest — we'll be in touch to confirm your spot. Questions? <a href="/contact">Contact us</a>.</p>`,
   }));
 }
 
@@ -483,6 +577,7 @@ ${program.requirements ? `<h2>Requirements</h2>${paragraphs(program.requirements
 const LIST_PAGES = {
   '/': homePage,
   '/courses': coursesPage,
+  [TECH_TRAINING_PATH]: techTrainingPortHarcourtPage,
   '/services': servicesPage,
   '/mentorship': mentorshipPage,
   '/blog': blogPage,
@@ -521,4 +616,4 @@ async function renderPage(pathname) {
   return (await DETAIL_PAGES[match[1]](match[2])) || notFound(clean);
 }
 
-module.exports = { renderPage, isPrerenderablePath, stripMarkdown, truncate, SITE_NAME };
+module.exports = { renderPage, isPrerenderablePath, stripMarkdown, truncate, courseSeoTitle, SITE_NAME };

@@ -46,6 +46,9 @@ export default function CoursesOverview() {
           <Link to="/courses" className="btn btn--primary btn--lg">View More Courses</Link>
         </div>
       )}
+      <p className="courses-seo-link courses-seo-link--below">
+        Learning in person? See <Link to="/tech-training-port-harcourt">tech training in Port Harcourt</Link>.
+      </p>
     </section>
   );
 }

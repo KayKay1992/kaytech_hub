@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import api from '../api/axios';
 import SEO from '../components/common/SEO';
+import courseSeoTitle from '../utils/courseSeoTitle';
 import Reveal from '../components/common/Reveal';
 import StarRating from '../components/common/StarRating';
 
@@ -59,7 +60,7 @@ export default function CourseDetail() {
 
   return (
     <section className="section">
-      <SEO title={course.title} description={metaDescription} image={course.image_url} />
+      <SEO titleOverride={courseSeoTitle(course.title)} description={metaDescription} image={course.image_url} />
       <Reveal as="div" className="course-hero">
         <div className="course-hero__image-wrap">
           {course.image_url ? (

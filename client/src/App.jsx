@@ -16,6 +16,7 @@ const InstructorLayout = lazy(() => import('./components/instructor/InstructorLa
 const Home = lazy(() => import('./pages/Home'));
 const About = lazy(() => import('./pages/About'));
 const Courses = lazy(() => import('./pages/Courses'));
+const TechTrainingPortHarcourt = lazy(() => import('./pages/TechTrainingPortHarcourt'));
 const CourseDetail = lazy(() => import('./pages/CourseDetail'));
 const CourseRegister = lazy(() => import('./pages/CourseRegister'));
 const CourseWaitlistJoin = lazy(() => import('./pages/CourseWaitlistJoin'));
@@ -132,6 +133,7 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/courses" element={<Courses />} />
+            <Route path="/tech-training-port-harcourt" element={<TechTrainingPortHarcourt />} />
             <Route path="/courses/:id" element={<CourseDetail />} />
             <Route path="/courses/:id/register" element={<CourseRegister />} />
             <Route path="/courses/:id/waitlist" element={<CourseWaitlistJoin />} />

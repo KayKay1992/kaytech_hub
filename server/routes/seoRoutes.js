@@ -20,6 +20,8 @@ const router = express.Router();
 // Bump this date when you materially edit one of them.
 const STATIC_PAGES_UPDATED = '2026-12-06';
 const STATIC_PAGES = ['/about', '/contact', '/corporate-training', '/terms', '/privacy'];
+// Bump when the /tech-training-port-harcourt copy changes.
+const TECH_TRAINING_UPDATED = '2026-12-07';
 
 const xmlEscape = (value) => String(value)
   .replace(/&/g, '&amp;')
@@ -51,6 +53,8 @@ async function buildSitemap() {
   const urls = [
     { path: '/', lastmod: day(newest(everything)) },
     { path: '/courses', lastmod: day(newest(courses)) },
+    // Local landing page: copy lives in React, course list comes from the DB.
+    { path: '/tech-training-port-harcourt', lastmod: [TECH_TRAINING_UPDATED, day(newest(courses))].sort().pop() },
     { path: '/services', lastmod: day(newest(services)) },
     { path: '/mentorship', lastmod: day(newest(programs)) },
     { path: '/space', lastmod: day(newest(plans)) },

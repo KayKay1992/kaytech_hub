@@ -4046,3 +4046,43 @@ a:hover { color: var(--color-amber); }
 .blog-prose th,
 .blog-prose td { border: 1px solid var(--color-border); padding: 8px 12px; text-align: left; }
 .blog-prose th { font-family: var(--font-heading); color: var(--color-text); }
+
+/* Local SEO landing page (/tech-training-port-harcourt) — reuses section,
+   card, course-grid and cta styles; only the bits below are new. */
+.local-landing__actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 20px; }
+.local-landing__link { display: inline-block; margin-top: 8px; font-weight: 600; color: var(--color-text); text-decoration-color: var(--color-amber); }
+.local-landing__tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+.local-landing__tag::before { content: '// '; color: var(--color-amber); }
+.courses-seo-link { text-align: center; margin: -12px auto 28px; color: var(--color-text-muted); }
+.courses-seo-link a { color: var(--color-text); font-weight: 600; text-decoration-color: var(--color-amber); }
+
+.faq-list { max-width: 760px; margin: 0 auto; display: grid; gap: 12px; }
+.faq-item {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 16px 20px;
+  color: var(--color-text);
+}
+.faq-item summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: '+'; color: var(--color-amber); font-weight: 700; }
+.faq-item[open] summary::after { content: '\2212'; }
+.faq-item summary:focus-visible { outline: 2px solid var(--color-amber); outline-offset: 4px; border-radius: 6px; }
+.faq-item p { margin: 12px 0 0; color: var(--color-text-muted); }
+
+/* Unconfirmed-fact placeholder — deliberately loud so it isn't missed. */
+.seo-todo {
+  background: color-mix(in srgb, var(--color-amber) 25%, transparent);
+  color: var(--color-text);
+  border: 1px dashed var(--color-amber);
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+}
+.courses-seo-link--below { margin: 20px auto 0; }

@@ -22,7 +22,7 @@
       "dest": "https://kaytech-hub-api.onrender.com/prerender/$1/$2"
     },
     {
-      "src": "^/(courses|services|mentorship|blog|events|space|careers|scholarships)?/?$",
+      "src": "^/(courses|services|mentorship|blog|events|space|careers|scholarships|tech-training-port-harcourt)?/?$",
       "has": [{ "type": "header", "key": "user-agent", "value": ".*(Googlebot|Google-InspectionTool|GoogleOther|AdsBot-Google|Mediapartners-Google|Storebot-Google|bingbot|BingPreview|DuckDuckBot|YandexBot|Baiduspider|Applebot|Slurp|facebookexternalhit|Facebot|Twitterbot|LinkedInBot|WhatsApp|TelegramBot|Slackbot|Discordbot|Pinterest|SkypeUriPreview).*" }],
       "dest": "https://kaytech-hub-api.onrender.com/prerender/$1"
     },
