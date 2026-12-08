@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import NewsletterSignup from '../common/NewsletterSignup';
 
 export default function Footer() {
   return (
@@ -33,6 +34,8 @@ export default function Footer() {
             <Link to="/privacy">Privacy Policy</Link>
           </div>
         </div>
+
+        <NewsletterSignup source="footer" variant="compact" />
       </div>
 
       <div className="site-footer__bottom">

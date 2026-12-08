@@ -52,6 +52,7 @@ const adminCorporateRoutes = require('./routes/adminCorporateRoutes');
 const graduateJobRoutes = require('./routes/graduateJobRoutes');
 const adminAuditLogRoutes = require('./routes/adminAuditLogRoutes');
 const adminGraduateJobRoutes = require('./routes/adminGraduateJobRoutes');
+const newsletterRoutes = require('./routes/newsletterRoutes');
 const { ALLOWED_ORIGINS } = require('./config/site');
 
 const app = express();
@@ -121,6 +122,7 @@ app.use('/api/admin', adminCorporateRoutes);
 app.use('/api/graduate-jobs', graduateJobRoutes);
 app.use('/api/admin', adminGraduateJobRoutes);
 app.use('/api/admin', adminAuditLogRoutes);
+app.use('/api/newsletter', newsletterRoutes);
 
 // 404 handler
 app.use('/api', (req, res) => {

@@ -4,6 +4,7 @@ import api from '../api/axios';
 import SEO from '../components/common/SEO';
 import Reveal from '../components/common/Reveal';
 import MarkdownContent from '../components/common/MarkdownContent';
+import NewsletterSignup from '../components/common/NewsletterSignup';
 import { postSummary, normalizeLineBreaks, stripMarkdown } from '../utils/blogMarkdown';
 
 // Section headings fade/slide up as they scroll in (Reveal already falls back
@@ -74,6 +75,14 @@ export default function BlogDetail() {
               {normalizeLineBreaks(post.content)}
             </MarkdownContent>
           </div>
+          <Reveal as="div" className="blog-post__newsletter">
+            <NewsletterSignup
+              source="blog"
+              variant="card"
+              heading="Enjoyed this post?"
+              text="Get new articles, course intakes and events from KayTech Hub in your inbox. No spam."
+            />
+          </Reveal>
         </div>
       </div>
     </section>

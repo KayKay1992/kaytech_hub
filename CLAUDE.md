@@ -118,6 +118,13 @@ Installable via vite-plugin-pwa (manifest, icons, offline fallback page, custom 
 ## Admin Audit Log — already built
 Read-only `AuditLog` (actor, action_type, target_type/id, details, timestamp) recorded alongside sensitive actions (deletions, role changes, forum bans, every payment/payout marked paid, approvals/rejections across Modules/Lessons/Scholarships/Reviews/Testimonials/Success Stories, forum moderation, invite codes, corporate proposals/invoices). No edit/delete UI for log entries — that would defeat the purpose. Note: certificate *revocation* doesn't exist as a feature yet, so nothing to log there.
 
+## Email newsletter (Mailchimp) — already built
+`POST /api/newsletter/subscribe` (`server/controllers/newsletterController.js`, `routes/newsletterRoutes.js`, config in `server/config/mailchimp.js`) adds the address to the Mailchimp audience as `status: "pending"`, so Mailchimp sends its own double opt-in email. Plain `fetch` + Basic auth, no SDK. Body `{ email, source, consent, website }`: `consent` must be `true`, `website` is the honeypot (filled → silent fake success, like every other public form), own `newsletterLimiter` (5 / 15 min / IP). `source` (footer/blog/landing/home/registration) becomes a Mailchimp tag. On "Member Exists" it looks up the member's status so unsubscribed/cleaned contacts are told to email hello@kaytech.lt instead of "already on the list". Nothing is stored in MongoDB.
+- Frontend: one reusable `NewsletterSignup` (`client/src/components/common/`, props `source`, `variant` compact|card, optional `heading`/`text`), used in Footer (compact), end of BlogDetail, Port Harcourt landing page, and Home (after Call To Action). No popups/exit-intent modals.
+- **Registration opt-in:** account sign-up (`Register.jsx`) and course registration (`CourseRegister.jsx`) have an optional, unticked newsletter checkbox, kept outside the registration payload. Only after the registration request succeeds, and only if ticked, `subscribeAfterRegistration(email)` (`client/src/utils/newsletter.js`) calls the same endpoint with `source: "registration"`. It's not awaited and swallows every error: it must never block, delay or fail registration. Don't add newsletter logic to the auth/course controllers.
+- `/unsubscribe` is a help page only (`noindex` via `SEO`'s `noindex` prop, not in the sitemap or prerender). **Never build an API unsubscribe endpoint** — anyone could unsubscribe someone else; Mailchimp's per-email unsubscribe link is the legal mechanism. Privacy Policy section 5 covers the newsletter.
+- **The Mailchimp API key stays server-side.** Env vars `MAILCHIMP_API_KEY`, `MAILCHIMP_AUDIENCE_ID`, optional `MAILCHIMP_SERVER_PREFIX` (derived from the key's `-usN` suffix when unset). Never a `VITE_` prefix, never returned to the client or logged. (Legacy names `MAILCHIMP_API` / `AUDIENCE_ID` are still read as a fallback.)
+
 ## Conventions
 - Every model that's admin-created and shown publicly (Course, ScholarshipProgram, Service, MentorshipProgram, WorkspacePlan, BlogPost) has an `image_url` field, set via the shared upload utility.
 - No video anywhere in this app. Lessons use notes (PDF), resources (links/files), and coding exercises — not video.
@@ -139,6 +146,9 @@ RESEND_API_KEY=
 FRONTEND_URL=          # canonical public origin, e.g. https://kaytech.lt (no trailing slash)
 CORS_ORIGINS=          # optional, comma-separated extra allowed origins
 GEMINI_API_KEY=
+MAILCHIMP_API_KEY=      # server-only, never VITE_
+MAILCHIMP_AUDIENCE_ID=
+MAILCHIMP_SERVER_PREFIX= # optional, e.g. us9
 ```
 
 ## Commands

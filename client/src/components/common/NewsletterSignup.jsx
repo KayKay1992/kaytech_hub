@@ -1,0 +1,135 @@
+import { useId, useState } from 'react';
+import { Link } from 'react-router-dom';
+import api from '../../api/axios';
+import HoneypotField from './HoneypotField';
+
+const DEFAULT_COPY = {
+  compact: {
+    heading: 'Get the newsletter',
+    text: 'Course intakes, events and practical tech tips. No spam.',
+  },
+  card: {
+    heading: 'Stay in the loop',
+    text: 'New courses, scholarship openings, events and practical tech tips from KayTech Hub, straight to your inbox. No spam.',
+  },
+};
+
+// Newsletter signup (Mailchimp, double opt-in). The server adds the address
+// as "pending" and Mailchimp emails a confirmation link, so nobody is
+// subscribed until they click it. `source` is sent as a Mailchimp tag.
+//   variant="compact": footer (always on the dark navy footer)
+//   variant="card":    in-page card, theme-aware (light/dark)
+export default function NewsletterSignup({ source = 'footer', variant = 'card', heading, text }) {
+  const uid = useId();
+  const [form, setForm] = useState({ email: '', consent: false, website: '' });
+  const [status, setStatus] = useState('idle'); // idle | loading | success | error
+  const [message, setMessage] = useState('');
+
+  const copy = DEFAULT_COPY[variant] || DEFAULT_COPY.card;
+  const emailId = `${uid}-email`;
+  const consentId = `${uid}-consent`;
+  const statusId = `${uid}-status`;
+
+  const handleChange = (e) => {
+    const { name, type, value, checked } = e.target;
+    setForm((f) => ({ ...f, [name]: type === 'checkbox' ? checked : value }));
+    if (status === 'error') setStatus('idle');
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (status === 'loading') return;
+    if (!form.consent) {
+      setStatus('error');
+      setMessage('Please tick the box to agree to receive emails from us.');
+      return;
+    }
+    setStatus('loading');
+    setMessage('');
+    try {
+      const { data } = await api.post('/newsletter/subscribe', {
+        email: form.email,
+        source,
+        consent: form.consent,
+        website: form.website,
+      });
+      setStatus('success');
+      setMessage(data?.message || 'Check your inbox to confirm your subscription.');
+      setForm({ email: '', consent: false, website: '' });
+    } catch (err) {
+      setStatus('error');
+      setMessage(err.response?.data?.message || "We couldn't sign you up right now. Please try again in a few minutes.");
+    }
+  };
+
+  const HeadingTag = variant === 'compact' ? 'h4' : 'h2';
+
+  return (
+    <div className={`newsletter newsletter--${variant}`}>
+      <div className="newsletter__intro">
+        {variant === 'card' && <span className="badge">Newsletter</span>}
+        <HeadingTag className="newsletter__heading">{heading || copy.heading}</HeadingTag>
+        <p className="newsletter__text">
+          {text || copy.text}{' '}
+          <Link to="/unsubscribe" className="newsletter__unsub">Unsubscribe any time.</Link>
+        </p>
+      </div>
+
+      {status === 'success' ? (
+        <p className="newsletter__status newsletter__status--success" role="status" id={statusId}>
+          {message}
+        </p>
+      ) : (
+        <form className="newsletter__form" onSubmit={handleSubmit}>
+          <HoneypotField value={form.website} onChange={handleChange} />
+
+          <div className="newsletter__row">
+            <label htmlFor={emailId} className="newsletter__label">Email address</label>
+            <input
+              id={emailId}
+              type="email"
+              name="email"
+              className="newsletter__input"
+              placeholder="you@example.com"
+              autoComplete="email"
+              required
+              value={form.email}
+              onChange={handleChange}
+              aria-invalid={status === 'error' ? 'true' : undefined}
+              aria-describedby={status === 'error' ? statusId : undefined}
+              disabled={status === 'loading'}
+            />
+            <button type="submit" className="btn btn--primary newsletter__submit" disabled={status === 'loading'}>
+              {status === 'loading' ? 'Subscribing…' : 'Subscribe'}
+            </button>
+          </div>
+
+          <div className="newsletter__consent">
+            <input
+              id={consentId}
+              type="checkbox"
+              name="consent"
+              checked={form.consent}
+              onChange={handleChange}
+              required
+              disabled={status === 'loading'}
+            />
+            <label htmlFor={consentId}>
+              I agree to receive emails from KayTech Hub. I can unsubscribe at any time. See our{' '}
+              <Link to="/privacy">Privacy Policy</Link>.
+            </label>
+          </div>
+
+          <p
+            id={statusId}
+            className={`newsletter__status${status === 'error' ? ' newsletter__status--error' : ''}`}
+            role={status === 'error' ? 'alert' : undefined}
+            aria-live="polite"
+          >
+            {status === 'error' ? message : ''}
+          </p>
+        </form>
+      )}
+    </div>
+  );
+}

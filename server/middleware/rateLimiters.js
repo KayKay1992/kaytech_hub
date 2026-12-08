@@ -57,8 +57,19 @@ const alumniContactLimiter = rateLimit({
   message: { message: "You've sent several messages recently — please try again in a bit." },
 });
 
+// Newsletter signup — 5 per 15 minutes per IP, its own bucket so a visitor
+// who just used the Contact form can still subscribe.
+const newsletterLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 5,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: tooManyRequests,
+});
+
 module.exports = {
   standardFormLimiter,
+  newsletterLimiter,
   registerLimiter,
   forgotPasswordLimiter,
   resetPasswordLimiter,

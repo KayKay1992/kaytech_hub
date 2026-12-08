@@ -8,6 +8,8 @@ import SpacePreview from '../components/home/SpacePreview';
 import StudentSuccessStories from '../components/home/StudentSuccessStories';
 import Testimonials from '../components/home/Testimonials';
 import CallToAction from '../components/home/CallToAction';
+import Reveal from '../components/common/Reveal';
+import NewsletterSignup from '../components/common/NewsletterSignup';
 
 export default function Home() {
   return (
@@ -25,6 +27,9 @@ export default function Home() {
       <StudentSuccessStories />
       <Testimonials />
       <CallToAction />
+      <Reveal as="section" className="section newsletter-section">
+        <NewsletterSignup source="home" variant="card" />
+      </Reveal>
     </>
   );
 }

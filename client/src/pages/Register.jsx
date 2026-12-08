@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import HoneypotField from '../components/common/HoneypotField';
+import { subscribeAfterRegistration } from '../utils/newsletter';
 
 export default function Register() {
   const { register } = useAuth();
@@ -11,6 +12,9 @@ export default function Register() {
   });
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  // Optional newsletter opt-in. Kept out of `form` so it's never sent to
+  // /auth/register. Unticked by default.
+  const [newsletterOptIn, setNewsletterOptIn] = useState(false);
 
   const handleChange = (e) => {
     const { name, type, checked, value } = e.target;
@@ -27,6 +31,8 @@ export default function Register() {
     setSubmitting(true);
     try {
       await register(form);
+      // Only after a successful sign-up, only if ticked. Not awaited.
+      if (newsletterOptIn) subscribeAfterRegistration(form.email.trim());
       navigate('/login', { state: { justRegistered: true } });
     } catch (err) {
       setError(err.response?.data?.message || 'Registration failed. Please try again.');
@@ -87,6 +93,19 @@ export default function Register() {
           <span>
             I agree to the <Link to="/terms" target="_blank" rel="noreferrer">Terms of Service</Link> and{' '}
             <Link to="/privacy" target="_blank" rel="noreferrer">Privacy Policy</Link>
+          </span>
+        </label>
+
+        <label className="auth-form__checkbox-label">
+          <input
+            type="checkbox"
+            name="newsletter_opt_in"
+            checked={newsletterOptIn}
+            onChange={(e) => setNewsletterOptIn(e.target.checked)}
+          />
+          <span>
+            Send me tips, news and course updates from KayTech Hub. I can unsubscribe at any time. See our{' '}
+            <Link to="/privacy" target="_blank" rel="noreferrer">Privacy Policy</Link>.
           </span>
         </label>
 

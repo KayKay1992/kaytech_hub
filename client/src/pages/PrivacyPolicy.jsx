@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import Reveal from '../components/common/Reveal';
 
 export default function PrivacyPolicy() {
@@ -5,7 +6,7 @@ export default function PrivacyPolicy() {
     <section className="section legal-page">
       <Reveal as="div" className="prose">
         <h1>Privacy Policy</h1>
-        <p className="legal-page__date">Effective Date: August 3, 2026</p>
+        <p className="legal-page__date">Effective Date: December 8, 2026</p>
 
         <p>
           KayTech Hub ("we," "us," "our") operates this platform to provide tech education, business services,
@@ -24,6 +25,7 @@ export default function PrivacyPolicy() {
           <li><strong>Payment records:</strong> amounts paid, payment method, dates — we do not process payments through the platform; all payments are made offline (bank transfer or cash) and records are kept for accounting purposes only</li>
           <li><strong>Job applications:</strong> name, contact details, resume/CV, cover note</li>
           <li><strong>Testimonials &amp; success stories:</strong> name, role/organization, photo, your submitted content (only published publicly with your consent, after we review it)</li>
+          <li><strong>Newsletter subscribers:</strong> your email address, if you sign up for our email newsletter (see section 5)</li>
           <li><strong>Technical data:</strong> basic usage information necessary to operate the site (e.g. login sessions)</li>
         </ul>
 
@@ -53,7 +55,17 @@ export default function PrivacyPolicy() {
           <li>We may disclose data if required by law or a valid legal request from a Nigerian authority.</li>
         </ul>
 
-        <h2>5. Your Rights</h2>
+        <h2>5. Email Newsletter</h2>
+        <ul>
+          <li><strong>What we collect:</strong> only your email address, plus a note of where on the site you signed up (for example the footer, a blog post, or a registration form).</li>
+          <li><strong>Why:</strong> to send you news about KayTech Hub, such as new courses and intakes, scholarship openings, events and practical tech tips. We only add you after you tick the consent box and then confirm your subscription through the email we send you (double opt-in).</li>
+          <li><strong>Opt-in when you register:</strong> the account sign-up and course registration forms include an optional, unticked box to also receive tips, news and course updates. Your registration works the same whether or not you tick it. If you do, we send only your email address to our mailing list, and you still need to confirm through the email Mailchimp sends you.</li>
+          <li><strong>Who processes it:</strong> our mailing list is managed by Mailchimp (Intuit Inc.), which stores your email address and sends our newsletters on our behalf as our data processor. Mailchimp may process this data outside Nigeria. We do not sell or share your email address with anyone else.</li>
+          <li><strong>How to unsubscribe:</strong> click the unsubscribe link at the bottom of any newsletter email, at any time. See our <Link to="/unsubscribe">unsubscribe page</Link> for help.</li>
+          <li><strong>Contact:</strong> if you have trouble unsubscribing or want your email address deleted from our list, email hello@kaytech.lt and we will remove you.</li>
+        </ul>
+
+        <h2>6. Your Rights</h2>
         <p>Under the NDPA 2023, you have the right to:</p>
         <ul>
           <li>Know what personal data we hold about you</li>
@@ -64,24 +76,24 @@ export default function PrivacyPolicy() {
         </ul>
         <p>To exercise any of these rights, contact us at hello@kaytech.lt.</p>
 
-        <h2>6. Data Retention</h2>
+        <h2>7. Data Retention</h2>
         <p>
           We retain your data for as long as your account is active or as needed to fulfill the purposes above,
           and as required by Nigerian law for financial/education records. You can request deletion of your
           account at any time, subject to the above.
         </p>
 
-        <h2>7. Children's Data</h2>
+        <h2>8. Children's Data</h2>
         <p>
           KayTech Hub's courses and programs are intended for individuals 16 years and older. Applicants under
           18 may be asked to provide parental/guardian consent before enrollment. We do not knowingly collect
           data from children below this age without appropriate consent.
         </p>
 
-        <h2>8. Changes to This Policy</h2>
+        <h2>9. Changes to This Policy</h2>
         <p>We may update this policy as KayTech Hub grows. We'll update the "Effective Date" above when changes are made.</p>
 
-        <h2>9. Contact Us</h2>
+        <h2>10. Contact Us</h2>
         <p>Questions about this policy or your data: hello@kaytech.lt / [Phone number to be added].</p>
       </Reveal>
     </section>

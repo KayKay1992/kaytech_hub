@@ -43,7 +43,9 @@ function useReplaceStaticSeoTags() {
 // Helmet tags (React 19 doesn't hoist inline scripts; JSON-LD is valid in
 // <body>). Crawlers mostly get the server prerender, which carries the
 // same data — this keeps the SPA itself consistent.
-export default function SEO({ title, titleOverride, description, image, type = 'website', jsonLd }) {
+// `noindex` adds <meta name="robots" content="noindex, follow"> for utility
+// pages (e.g. /unsubscribe) that shouldn't appear in search results.
+export default function SEO({ title, titleOverride, description, image, type = 'website', jsonLd, noindex = false }) {
   // titleOverride bypasses the "[Page] | KayTech Hub" pattern for the one
   // page (Home) that leads with the site name instead of following it.
   const fullTitle = titleOverride || (title ? `${title} | ${SITE_NAME}` : SITE_NAME);
@@ -71,6 +73,7 @@ export default function SEO({ title, titleOverride, description, image, type = '
     <Helmet>
       <title>{fullTitle}</title>
       {description && <meta name="description" content={description} />}
+      {noindex && <meta name="robots" content="noindex, follow" />}
       <link rel="canonical" href={canonicalUrl} />
 
       <meta property="og:type" content={type} />

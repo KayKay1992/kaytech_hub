@@ -7,6 +7,7 @@ import PageHeader from '../components/common/PageHeader';
 import Reveal from '../components/common/Reveal';
 import EmptyState from '../components/common/EmptyState';
 import CourseCard from '../components/courses/CourseCard';
+import NewsletterSignup from '../components/common/NewsletterSignup';
 import { SITE_URL } from '../config/site';
 import {
   PAGE_PATH, PAGE_TITLE, PAGE_DESCRIPTION, AUDIENCES, LEARNING_STEPS, FAQS, faqPageLd,
@@ -123,6 +124,15 @@ export default function TechTrainingPortHarcourt() {
           ))}
         </div>
       </section>
+
+      <Reveal as="section" className="section newsletter-section">
+        <NewsletterSignup
+          source="landing"
+          variant="card"
+          heading="Not ready to register yet?"
+          text="Get new Port Harcourt course intakes, scholarship openings and free events in your inbox. No spam."
+        />
+      </Reveal>
 
       <Reveal as="section" className="cta">
         <span className="badge badge--on-dark">Register</span>

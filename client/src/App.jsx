@@ -37,6 +37,7 @@ const Scholarships = lazy(() => import('./pages/Scholarships'));
 const ScholarshipDetail = lazy(() => import('./pages/ScholarshipDetail'));
 const MentorshipDetail = lazy(() => import('./pages/MentorshipDetail'));
 const Contact = lazy(() => import('./pages/Contact'));
+const Unsubscribe = lazy(() => import('./pages/Unsubscribe'));
 const TestimonialSubmit = lazy(() => import('./pages/TestimonialSubmit'));
 const Login = lazy(() => import('./pages/Login'));
 const Register = lazy(() => import('./pages/Register'));
@@ -161,6 +162,7 @@ function App() {
             <Route path="/reset-password" element={<ResetPassword />} />
             <Route path="/terms" element={<TermsOfService />} />
             <Route path="/privacy" element={<PrivacyPolicy />} />
+            <Route path="/unsubscribe" element={<Unsubscribe />} />
             <Route path="*" element={<NotFound />} />
           </Route>
 

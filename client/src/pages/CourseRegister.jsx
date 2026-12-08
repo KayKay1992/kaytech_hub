@@ -5,6 +5,7 @@ import FormPanel from '../components/common/FormPanel';
 import PillSelect from '../components/common/PillSelect';
 import HoneypotField from '../components/common/HoneypotField';
 import api from '../api/axios';
+import { subscribeAfterRegistration } from '../utils/newsletter';
 
 const EMPTY_FORM = {
   full_name: '', email: '', phone: '', occupation_status: '',
@@ -28,6 +29,9 @@ export default function CourseRegister() {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  // Optional newsletter opt-in. Kept out of `form` so it's never sent with
+  // the registration itself. Unticked by default.
+  const [newsletterOptIn, setNewsletterOptIn] = useState(false);
 
   useEffect(() => {
     api.get(`/courses/${id}`)
@@ -52,6 +56,8 @@ export default function CourseRegister() {
         cohort_id: form.cohort_id || undefined,
       });
       setSubmitted(true);
+      // Only after a successful registration, only if ticked. Not awaited.
+      if (newsletterOptIn) subscribeAfterRegistration(form.email);
     } catch (err) {
       setSubmitError(err.response?.data?.message || 'Failed to submit registration. Please try again.');
     } finally {
@@ -146,6 +152,19 @@ export default function CourseRegister() {
               <label>
                 How did you hear about us? (optional)
                 <input type="text" name="how_heard" value={form.how_heard} onChange={handleChange} />
+              </label>
+
+              <label className="dark-form__checkbox-label">
+                <input
+                  type="checkbox"
+                  name="newsletter_opt_in"
+                  checked={newsletterOptIn}
+                  onChange={(e) => setNewsletterOptIn(e.target.checked)}
+                />
+                <span>
+                  Send me tips, news and course updates from KayTech Hub. I can unsubscribe at any time. See our{' '}
+                  <Link to="/privacy" target="_blank" rel="noreferrer">Privacy Policy</Link>.
+                </span>
               </label>
 
               <button type="submit" className="btn btn--primary btn--full" disabled={submitting}>
