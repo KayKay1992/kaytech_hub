@@ -28,7 +28,7 @@ export default function Home() {
       <Testimonials />
       <CallToAction />
       <Reveal as="section" className="section newsletter-section">
-        <NewsletterSignup source="home" variant="card" />
+        <NewsletterSignup variant="lead-magnet" />
       </Reveal>
     </>
   );

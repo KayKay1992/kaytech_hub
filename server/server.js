@@ -144,7 +144,13 @@ app.use(socialPreviewMiddleware);
 const clientDistPath = path.join(__dirname, '..', 'client', 'dist');
 const clientIndexPath = path.join(clientDistPath, 'index.html');
 if (fs.existsSync(clientIndexPath)) {
-  app.use(express.static(clientDistPath));
+  app.use(express.static(clientDistPath, {
+    // Lead-magnet PDF (client/public/downloads): reachable, but kept out of
+    // search results. It's only linked from the Mailchimp welcome email.
+    setHeaders: (res, filePath) => {
+      if (/[\\/]downloads[\\/]/.test(filePath)) res.setHeader('X-Robots-Tag', 'noindex');
+    },
+  }));
   app.get('*', (req, res) => res.sendFile(clientIndexPath));
 } else {
   console.log('client/dist not found — skipping static app serving (run `npm run build` in /client to enable it)');

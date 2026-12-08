@@ -126,12 +126,7 @@ export default function TechTrainingPortHarcourt() {
       </section>
 
       <Reveal as="section" className="section newsletter-section">
-        <NewsletterSignup
-          source="landing"
-          variant="card"
-          heading="Not ready to register yet?"
-          text="Get new Port Harcourt course intakes, scholarship openings and free events in your inbox. No spam."
-        />
+        <NewsletterSignup variant="lead-magnet" />
       </Reveal>
 
       <Reveal as="section" className="cta">

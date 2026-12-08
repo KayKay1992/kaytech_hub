@@ -4174,6 +4174,10 @@ a:hover { color: var(--color-amber); }
 }
 .newsletter--card .newsletter__heading { font-size: 1.7rem; }
 .newsletter-section { padding-top: 32px; padding-bottom: 32px; }
+/* Lead-magnet card: same card, with an amber accent edge so the free
+   guide offer reads as distinct from the generic newsletter signup. */
+.newsletter--lead-magnet { border-left: 4px solid var(--color-amber); }
+.newsletter--lead-magnet .newsletter__heading { font-size: 1.55rem; }
 .blog-post__newsletter { margin-top: 48px; }
 
 .newsletter--compact { max-width: 380px; }

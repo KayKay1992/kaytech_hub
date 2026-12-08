@@ -26,6 +26,11 @@
       "has": [{ "type": "header", "key": "user-agent", "value": ".*(Googlebot|Google-InspectionTool|GoogleOther|AdsBot-Google|Mediapartners-Google|Storebot-Google|bingbot|BingPreview|DuckDuckBot|YandexBot|Baiduspider|Applebot|Slurp|facebookexternalhit|Facebot|Twitterbot|LinkedInBot|WhatsApp|TelegramBot|Slackbot|Discordbot|Pinterest|SkypeUriPreview).*" }],
       "dest": "https://kaytech-hub-api.onrender.com/prerender/$1"
     },
+    {
+      "src": "^/downloads/.+\\.pdf$",
+      "headers": { "X-Robots-Tag": "noindex" },
+      "continue": true
+    },
     { "handle": "filesystem" },
     { "src": "/(.*)", "dest": "/index.html" }
   ]

@@ -69,8 +69,10 @@ registerRoute(
 // falling back to the precached shell when offline. Only when there's
 // truly nothing cached for this request (first-ever visit while offline,
 // or an uncached asset) does the catch handler below kick in.
+// /downloads/* (the lead-magnet PDF) is skipped so the file always comes
+// straight from the network and never sits in the page cache.
 registerRoute(
-  ({ request }) => request.mode === 'navigate',
+  ({ request, url }) => request.mode === 'navigate' && !url.pathname.startsWith('/downloads/'),
   new NetworkFirst({
     cacheName: 'kaytech-pages',
     networkTimeoutSeconds: 8,

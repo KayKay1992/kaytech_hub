@@ -4,6 +4,8 @@ import api from '../api/axios';
 import SEO from '../components/common/SEO';
 import PageHeader from '../components/common/PageHeader';
 import CourseCard from '../components/courses/CourseCard';
+import Reveal from '../components/common/Reveal';
+import NewsletterSignup from '../components/common/NewsletterSignup';
 
 export default function Courses() {
   const [courses, setCourses] = useState([]);
@@ -48,6 +50,10 @@ export default function Courses() {
           </div>
         )}
       </section>
+
+      <Reveal as="section" className="section newsletter-section">
+        <NewsletterSignup variant="lead-magnet" />
+      </Reveal>
     </>
   );
 }

@@ -12,6 +12,16 @@ const DEFAULT_COPY = {
     heading: 'Stay in the loop',
     text: 'New courses, scholarship openings, events and practical tech tips from KayTech Hub, straight to your inbox. No spam.',
   },
+  // Lead magnet: same form, offering the free course-choice guide. The PDF
+  // link is sent only in the Mailchimp welcome email (after double opt-in),
+  // never linked from a page.
+  'lead-magnet': {
+    badge: 'Free guide',
+    heading: 'Get the free guide: How to choose the right tech course for you',
+    text: "A 7-day method for beginners. We'll email it after you confirm your address.",
+    button: 'Send me the guide',
+    source: 'lead-magnet-course-guide',
+  },
 };
 
 // Newsletter signup (Mailchimp, double opt-in). The server adds the address
@@ -19,13 +29,17 @@ const DEFAULT_COPY = {
 // subscribed until they click it. `source` is sent as a Mailchimp tag.
 //   variant="compact": footer (always on the dark navy footer)
 //   variant="card":    in-page card, theme-aware (light/dark)
-export default function NewsletterSignup({ source = 'footer', variant = 'card', heading, text }) {
+//   variant="lead-magnet": card offering the free course guide (source
+//                      defaults to "lead-magnet-course-guide")
+export default function NewsletterSignup({ source, variant = 'card', heading, text }) {
   const uid = useId();
   const [form, setForm] = useState({ email: '', consent: false, website: '' });
   const [status, setStatus] = useState('idle'); // idle | loading | success | error
   const [message, setMessage] = useState('');
 
   const copy = DEFAULT_COPY[variant] || DEFAULT_COPY.card;
+  const resolvedSource = source || copy.source || 'footer';
+  const isCard = variant !== 'compact';
   const emailId = `${uid}-email`;
   const consentId = `${uid}-consent`;
   const statusId = `${uid}-status`;
@@ -49,7 +63,7 @@ export default function NewsletterSignup({ source = 'footer', variant = 'card', 
     try {
       const { data } = await api.post('/newsletter/subscribe', {
         email: form.email,
-        source,
+        source: resolvedSource,
         consent: form.consent,
         website: form.website,
       });
@@ -65,9 +79,9 @@ export default function NewsletterSignup({ source = 'footer', variant = 'card', 
   const HeadingTag = variant === 'compact' ? 'h4' : 'h2';
 
   return (
-    <div className={`newsletter newsletter--${variant}`}>
+    <div className={`newsletter newsletter--${isCard ? 'card' : 'compact'}${variant === 'lead-magnet' ? ' newsletter--lead-magnet' : ''}`}>
       <div className="newsletter__intro">
-        {variant === 'card' && <span className="badge">Newsletter</span>}
+        {isCard && <span className="badge">{copy.badge || 'Newsletter'}</span>}
         <HeadingTag className="newsletter__heading">{heading || copy.heading}</HeadingTag>
         <p className="newsletter__text">
           {text || copy.text}{' '}
@@ -100,7 +114,7 @@ export default function NewsletterSignup({ source = 'footer', variant = 'card', 
               disabled={status === 'loading'}
             />
             <button type="submit" className="btn btn--primary newsletter__submit" disabled={status === 'loading'}>
-              {status === 'loading' ? 'Subscribing…' : 'Subscribe'}
+              {status === 'loading' ? 'Sending…' : (copy.button || 'Subscribe')}
             </button>
           </div>
 
