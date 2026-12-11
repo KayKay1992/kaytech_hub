@@ -1,16 +1,19 @@
+import { Link } from 'react-router-dom';
 import Reveal from '../common/Reveal';
 
 export default function AcademyStory() {
   return (
     <section className="section">
       <Reveal as="div" className="section__header">
-        <span className="badge">About Us</span>
+        {/* The page's only H1 — the existing "About Us" eyebrow, kept in the
+            same badge style so the wording and look don't change. */}
+        <h1 className="badge about-page__h1">About Us</h1>
         <h2>Our Story</h2>
       </Reveal>
       <Reveal as="p" className="prose" delay={0.1}>
         KayTech Hub was born from an unlikely place: the control rooms and process
         units of one of Nigeria's largest fertilizer and petrochemical plants. Our
-        founder spent years as a Process and Field Operator in heavy industry —
+        founder, <Link to="/kenneth-nwankpa" className="text-link">Kenneth Nwankpa</Link>, spent years as a Process and Field Operator in heavy industry —
         monitoring critical systems, running PLCs and SCADA platforms,
         commissioning multi-million-dollar plants, and living by one unshakeable
         rule: precision and discipline aren't optional, they're survival.

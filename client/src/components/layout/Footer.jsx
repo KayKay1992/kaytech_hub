@@ -23,6 +23,7 @@ export default function Footer() {
           <div>
             <h4>Company</h4>
             <Link to="/about">About</Link>
+            <Link to="/kenneth-nwankpa">Founder: Kenneth Nwankpa</Link>
             <Link to="/blog">Blog</Link>
             <Link to="/events">Events</Link>
             <Link to="/careers">Careers</Link>

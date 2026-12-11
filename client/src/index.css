@@ -1056,6 +1056,30 @@ a:hover { color: var(--color-amber); }
   .founder-panel__bio { text-align: left; }
 }
 
+/* About page: the "About Us" eyebrow is the page's H1 — reset heading
+   typography so it still looks exactly like the badge it replaced. */
+.about-page__h1 { line-height: 1.6; letter-spacing: 0.06em; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; }
+/* Vision/Mission became H2s (were H3s); keep their original visual size. */
+.vision-mission__heading { font-size: 1.17em; }
+.text-link { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.text-link:hover { color: var(--color-amber); }
+.founder-panel__name-link { color: inherit; }
+.founder-panel__name-link:hover { color: var(--color-amber); }
+.founder-panel__more {
+  display: inline-block;
+  margin-top: 24px;
+  font-weight: 600;
+  color: var(--color-amber);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.founder-panel__more:hover { color: #fff; }
+
+/* /kenneth-nwankpa */
+.founder-page__section { margin-bottom: 28px; }
+.founder-page__section h2 { font-size: 1.5rem; margin-bottom: 10px; }
+.founder-page__links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+
 .corporate-training-cta {
   display: flex;
   align-items: center;

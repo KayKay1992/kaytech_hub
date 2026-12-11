@@ -15,6 +15,7 @@ const InstructorLayout = lazy(() => import('./components/instructor/InstructorLa
 
 const Home = lazy(() => import('./pages/Home'));
 const About = lazy(() => import('./pages/About'));
+const KennethNwankpa = lazy(() => import('./pages/KennethNwankpa'));
 const Courses = lazy(() => import('./pages/Courses'));
 const TechTrainingPortHarcourt = lazy(() => import('./pages/TechTrainingPortHarcourt'));
 const CourseDetail = lazy(() => import('./pages/CourseDetail'));
@@ -133,6 +134,7 @@ function App() {
           <Route element={<PublicLayout />}>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
+            <Route path="/kenneth-nwankpa" element={<KennethNwankpa />} />
             <Route path="/courses" element={<Courses />} />
             <Route path="/tech-training-port-harcourt" element={<TechTrainingPortHarcourt />} />
             <Route path="/courses/:id" element={<CourseDetail />} />

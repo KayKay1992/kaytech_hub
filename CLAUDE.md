@@ -126,6 +126,13 @@ Read-only `AuditLog` (actor, action_type, target_type/id, details, timestamp) re
 - `/unsubscribe` is a help page only (`noindex` via `SEO`'s `noindex` prop, not in the sitemap or prerender). **Never build an API unsubscribe endpoint** — anyone could unsubscribe someone else; Mailchimp's per-email unsubscribe link is the legal mechanism. Privacy Policy section 5 covers the newsletter.
 - **The Mailchimp API key stays server-side.** Env vars `MAILCHIMP_API_KEY`, `MAILCHIMP_AUDIENCE_ID`, optional `MAILCHIMP_SERVER_PREFIX` (derived from the key's `-usN` suffix when unset). Never a `VITE_` prefix, never returned to the client or logged. (Legacy names `MAILCHIMP_API` / `AUDIENCE_ID` are still read as a fallback.)
 
+## About + founder page SEO — already built
+- **Title strategy:** `/about` is the **organization** page (title "About KayTech Hub | Tech Academy and Innovation Hub in Port Harcourt", EducationalOrganization JSON-LD with `founder`). `/kenneth-nwankpa` is the **person** page (title "Kenneth Nwankpa | Founder and CEO of KayTech Hub, Port Harcourt", `Person` JSON-LD, og:type profile). Don't merge them or give /about a person-focused title.
+- Shared stable JSON-LD ids: Organization `https://kaytech.lt/#organization`, Person `https://kaytech.lt/kenneth-nwankpa#person` (also used by the Home prerender's Organization).
+- Copy + JSON-LD live in `client/src/content/founder.js`, mirrored in `server/utils/prerenderPages.js` (`ABOUT_*`, `FOUNDER_*`, `aboutPage`, `founderPage`) — keep in sync. Founder copy uses **only facts already on the About page**: no invented achievements, dates, awards or quotes.
+- Both routes are in the crawler prerender (vercel.json regex + `LIST_PAGES`) and the DB sitemap (`STATIC_PAGES`). The About page has exactly one H1 (the "About Us" eyebrow, styled as the badge); Our Story / Vision / Mission / founder are H2.
+- **Pending TODO:** `sameAs` is empty — add Kenneth's LinkedIn, Facebook, X and other profile URLs (both `personLd()` in founder.js and `FOUNDER_SAME_AS` in prerenderPages.js) once he provides them.
+
 ## Conventions
 - Every model that's admin-created and shown publicly (Course, ScholarshipProgram, Service, MentorshipProgram, WorkspacePlan, BlogPost) has an `image_url` field, set via the shared upload utility.
 - No video anywhere in this app. Lessons use notes (PDF), resources (links/files), and coding exercises — not video.

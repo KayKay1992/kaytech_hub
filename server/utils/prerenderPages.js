@@ -84,6 +84,39 @@ const TECH_TRAINING_FAQS = [
   },
 ];
 
+// /about (organization) and /kenneth-nwankpa (person). Mirrors
+// client/src/content/founder.js and the About page components — keep in
+// sync. Founder copy uses ONLY facts already stated on the About page.
+const ABOUT_TITLE = 'About KayTech Hub | Tech Academy and Innovation Hub in Port Harcourt';
+const ABOUT_DESCRIPTION = 'KayTech Hub is a tech academy and innovation hub in Port Harcourt offering hands-on courses, mentorship, business services and a co-working space.';
+const FOUNDER_PATH = '/kenneth-nwankpa';
+const FOUNDER_NAME = 'Kenneth Nwankpa';
+const FOUNDER_TITLE = 'Kenneth Nwankpa | Founder and CEO of KayTech Hub, Port Harcourt';
+const FOUNDER_DESCRIPTION = 'Kenneth Nwankpa is the Founder and CEO of KayTech Hub in Port Harcourt, with a background in industrial automation, full-stack development and AI automation.';
+const FOUNDER_PHOTO = '/images/founder-kenneth-nwankpa.jpg';
+const FOUNDER_PHOTO_ALT = 'Kenneth Nwankpa, Founder and CEO of KayTech Hub';
+const FOUNDER_INTRO = 'Kenneth Nwankpa is the Founder and CEO of KayTech Hub, a tech academy and innovation hub in Port Harcourt.';
+const FOUNDER_SECTIONS = [
+  ['Engineering background', [
+    "Kenneth holds a degree in Chemical and Petrochemical Engineering from Rivers State University. He built his early career as a Process and Field Operator, Field Supervisor, and Panel Operator at Indorama Eleme Fertilizer and Chemical, one of Nigeria's largest petrochemical operations.",
+  ]],
+  ['Industrial automation and plant operations', [
+    'Over the course of his career, he earned certifications in Industrial Automation Engineering (PLC, SCADA, instrumentation and controls), Field Production Operations, and Project Management. He played hands-on roles in the commissioning and turnaround maintenance of multiple industrial plants: high-stakes work where precision, safety, and systems thinking are non-negotiable.',
+  ]],
+  ['Full-stack web development and AI automation', [
+    "Alongside this technical foundation in heavy industry, Kenneth built a second, complementary expertise: full-stack web development and AI automation engineering. That combination, an engineer's discipline for process and precision paired with hands-on software and AI-building skills, is the foundation KayTech Hub is built on.",
+  ]],
+  ['Why he founded KayTech Hub', [
+    'The rigor he learned in the control rooms and process units of heavy industry, applied to software and AI, became the seed of KayTech Hub. What started as one engineer teaching himself to build and automate with code became a bigger question: how many other talented people in Port Harcourt have the same drive, but no accessible, practical way to build real tech skills?',
+    'KayTech Hub is the answer: a tech academy and innovation hub combining hands-on courses, business services, mentorship, and a physical space to build in, all under one roof, all with the same principle that shaped his career: master the fundamentals, respect the process, and never stop building.',
+  ]],
+];
+// TODO: add Kenneth's profile URLs (LinkedIn, Facebook, X, etc.) once
+// provided. Keep in sync with personLd().sameAs in client/src/content/founder.js.
+const FOUNDER_SAME_AS = [];
+const PERSON_ID = `${SITE_URL}${FOUNDER_PATH}#person`;
+const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+
 const faqPageLd = (faqs) => ({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -134,6 +167,7 @@ const jsonLdTag = (data) => `<script type="application/ld+json">${JSON.stringify
 const organizationLd = () => ({
   '@context': 'https://schema.org',
   '@type': 'EducationalOrganization',
+  '@id': ORGANIZATION_ID,
   name: SITE_NAME,
   url: `${SITE_URL}/`,
   logo: LOGO,
@@ -146,6 +180,21 @@ const organizationLd = () => ({
     addressRegion: 'Rivers State',
     addressCountry: 'NG',
   },
+  founder: { '@type': 'Person', '@id': PERSON_ID, name: FOUNDER_NAME, url: `${SITE_URL}${FOUNDER_PATH}` },
+});
+
+const personLd = () => ({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': PERSON_ID,
+  name: FOUNDER_NAME,
+  jobTitle: 'Founder and CEO',
+  worksFor: { '@type': 'EducationalOrganization', '@id': ORGANIZATION_ID, name: SITE_NAME, url: `${SITE_URL}/` },
+  url: `${SITE_URL}${FOUNDER_PATH}`,
+  image: `${SITE_URL}${FOUNDER_PHOTO}`,
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Rivers State University' },
+  knowsAbout: ['Web development', 'AI automation', 'Industrial automation', 'Process engineering'],
+  sameAs: FOUNDER_SAME_AS,
 });
 
 const breadcrumbLd = (items) => ({
@@ -577,6 +626,49 @@ ${program.requirements ? `<h2>Requirements</h2>${paragraphs(program.requirements
   }));
 }
 
+async function aboutPage() {
+  const crumbs = [{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }];
+  return ok(renderDocument({
+    title: ABOUT_TITLE,
+    description: ABOUT_DESCRIPTION,
+    path: '/about',
+    jsonLd: [organizationLd(), breadcrumbLd(crumbs)],
+    body: `${breadcrumbHtml(crumbs)}
+<h1>About Us</h1>
+<h2>Our Story</h2>
+<p>KayTech Hub was born from an unlikely place: the control rooms and process units of one of Nigeria's largest fertilizer and petrochemical plants. Our founder, <a href="${FOUNDER_PATH}">${FOUNDER_NAME}</a>, spent years as a Process and Field Operator in heavy industry — monitoring critical systems, running PLCs and SCADA platforms, commissioning multi-million-dollar plants, and living by one unshakeable rule: precision and discipline aren't optional, they're survival.</p>
+<p>That same rigor, applied to software and AI, became the seed of KayTech Hub. What started as one engineer teaching himself to build and automate with code became a bigger question: how many other talented people in Port Harcourt have the same drive, but no accessible, practical way to build real tech skills? Not another theory-heavy course. Not a program built for Lagos or San Francisco. Something built here, for the way Port Harcourt actually works.</p>
+<p>KayTech Hub is our answer — a tech academy and innovation hub combining hands-on courses, business services, mentorship, and a physical space to build in, all under one roof, all with the same principle that shaped our founder's career: master the fundamentals, respect the process, and never stop building.</p>
+<h2>Our Vision</h2>
+<p>To become Port Harcourt's leading innovation hub — a place where anyone, regardless of background, can gain the practical tech and creative skills to build a career, start a business, or bring an idea to life.</p>
+<h2>Our Mission</h2>
+<p>To equip individuals and businesses in Port Harcourt and beyond with practical, industry-relevant skills in technology, design, and digital business — through hands-on training, mentorship, and a supportive community — while helping local businesses grow through hands-on services and AI-powered solutions.</p>
+<h2><a href="${FOUNDER_PATH}">${FOUNDER_NAME}</a>, Founder &amp; CEO</h2>
+<img src="${FOUNDER_PHOTO}" alt="${escapeHtml(FOUNDER_PHOTO_ALT)}" width="640" height="962" loading="lazy" />
+<p>${escapeHtml(FOUNDER_SECTIONS[0][1][0])}</p>
+<p><a href="${FOUNDER_PATH}">Read more about Kenneth</a> · <a href="/courses">Explore our courses</a></p>`,
+  }));
+}
+
+async function founderPage() {
+  const crumbs = [{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }, { name: FOUNDER_NAME, path: FOUNDER_PATH }];
+  return ok(renderDocument({
+    title: FOUNDER_TITLE,
+    description: FOUNDER_DESCRIPTION,
+    path: FOUNDER_PATH,
+    image: FOUNDER_PHOTO,
+    type: 'profile',
+    jsonLd: [personLd(), breadcrumbLd(crumbs)],
+    body: `${breadcrumbHtml(crumbs)}
+<h1>${FOUNDER_NAME}</h1>
+<img src="${FOUNDER_PHOTO}" alt="${escapeHtml(FOUNDER_PHOTO_ALT)}" width="640" height="962" />
+<p>${escapeHtml(FOUNDER_INTRO)}</p>
+${FOUNDER_SECTIONS.map(([heading, paras]) => `<h2>${escapeHtml(heading)}</h2>
+${paras.map((t) => `<p>${escapeHtml(t)}</p>`).join('\n')}`).join('\n')}
+<p><a href="/courses">Explore our courses</a> · <a href="/about">About KayTech Hub</a></p>`,
+  }));
+}
+
 // ── Router ──────────────────────────────────────────────────────────────────
 const LIST_PAGES = {
   '/': homePage,
@@ -589,6 +681,8 @@ const LIST_PAGES = {
   '/space': spacePage,
   '/careers': careersPage,
   '/scholarships': scholarshipsPage,
+  '/about': aboutPage,
+  [FOUNDER_PATH]: founderPage,
 };
 
 const DETAIL_PAGES = {

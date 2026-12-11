@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import Reveal from '../common/Reveal';
 
 // Only the AI-related skill uses the Circuit Teal <AI_.../> tag treatment —
@@ -34,7 +35,9 @@ export default function FounderProfile() {
 
         <div className="founder-panel__bio">
           <span className="badge badge--on-dark">Founder &amp; CEO</span>
-          <h2 className="founder-panel__name">Kenneth Nwankpa</h2>
+          <h2 className="founder-panel__name">
+            <Link to="/kenneth-nwankpa" className="founder-panel__name-link">Kenneth Nwankpa</Link>
+          </h2>
 
           <p className="founder-panel__text">
             Kenneth holds a degree in Chemical and Petrochemical Engineering from
@@ -69,6 +72,8 @@ export default function FounderProfile() {
             accessible, genuinely practical training to turn that talent into
             real skills and real careers.
           </blockquote>
+
+          <Link to="/kenneth-nwankpa" className="founder-panel__more">Read more about Kenneth &rarr;</Link>
         </div>
       </Reveal>
     </section>

@@ -18,8 +18,8 @@ const router = express.Router();
 
 // Pages whose content lives in the React code rather than the database.
 // Bump this date when you materially edit one of them.
-const STATIC_PAGES_UPDATED = '2026-12-06';
-const STATIC_PAGES = ['/about', '/contact', '/corporate-training', '/terms', '/privacy'];
+const STATIC_PAGES_UPDATED = '2026-12-11';
+const STATIC_PAGES = ['/about', '/kenneth-nwankpa', '/contact', '/corporate-training', '/terms', '/privacy'];
 // Bump when the /tech-training-port-harcourt copy changes.
 const TECH_TRAINING_UPDATED = '2026-12-07';
 

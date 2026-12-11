@@ -5,7 +5,7 @@ export default function VisionMission() {
     <section className="section section--muted">
       <div className="card-grid card-grid--two">
         <Reveal as="div" className="card" index={0}>
-          <h3>Our Vision</h3>
+          <h2 className="vision-mission__heading">Our Vision</h2>
           <p>
             To become Port Harcourt's leading innovation hub — a place where
             anyone, regardless of background, can gain the practical tech and
@@ -14,7 +14,7 @@ export default function VisionMission() {
           </p>
         </Reveal>
         <Reveal as="div" className="card" index={1}>
-          <h3>Our Mission</h3>
+          <h2 className="vision-mission__heading">Our Mission</h2>
           <p>
             To equip individuals and businesses in Port Harcourt and beyond with
             practical, industry-relevant skills in technology, design, and
