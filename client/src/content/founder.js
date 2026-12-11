@@ -51,6 +51,13 @@ export const FOUNDER_SECTIONS = [
 // ── JSON-LD ────────────────────────────────────────────────────────────────
 // Stable @ids so /about's Organization.founder and /kenneth-nwankpa's Person
 // are recognised as the same entity.
+// Kenneth's public profiles (Person.sameAs). Add Facebook, X, etc. here when
+// available. Keep in sync with FOUNDER_SAME_AS in server/utils/prerenderPages.js.
+export const FOUNDER_SAME_AS = [
+  'https://www.linkedin.com/in/kenneth-nwankpa-aa5785218',
+  'https://www.instagram.com/official_devkay/',
+];
+
 export const PERSON_ID = `${SITE_URL}${FOUNDER_PATH}#person`;
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 
@@ -65,9 +72,7 @@ export const personLd = () => ({
   image: `${SITE_URL}${FOUNDER_PHOTO}`,
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Rivers State University' },
   knowsAbout: ['Web development', 'AI automation', 'Industrial automation', 'Process engineering'],
-  // TODO: add Kenneth's profile URLs (LinkedIn, Facebook, X, etc.) once
-  // provided. Keep in sync with FOUNDER_SAME_AS in server/utils/prerenderPages.js.
-  sameAs: [],
+  sameAs: FOUNDER_SAME_AS,
 });
 
 export const organizationLd = () => ({
@@ -83,5 +88,5 @@ export const organizationLd = () => ({
     addressRegion: 'Rivers State',
     addressCountry: 'NG',
   },
-  founder: { '@type': 'Person', '@id': PERSON_ID, name: FOUNDER_NAME, url: `${SITE_URL}${FOUNDER_PATH}` },
+  founder: { '@type': 'Person', '@id': PERSON_ID, name: FOUNDER_NAME, url: `${SITE_URL}${FOUNDER_PATH}`, sameAs: FOUNDER_SAME_AS },
 });

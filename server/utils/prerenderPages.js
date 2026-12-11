@@ -111,9 +111,12 @@ const FOUNDER_SECTIONS = [
     'KayTech Hub is the answer: a tech academy and innovation hub combining hands-on courses, business services, mentorship, and a physical space to build in, all under one roof, all with the same principle that shaped his career: master the fundamentals, respect the process, and never stop building.',
   ]],
 ];
-// TODO: add Kenneth's profile URLs (LinkedIn, Facebook, X, etc.) once
-// provided. Keep in sync with personLd().sameAs in client/src/content/founder.js.
-const FOUNDER_SAME_AS = [];
+// Kenneth's public profiles (Person.sameAs). Add Facebook, X, etc. here when
+// available. Keep in sync with FOUNDER_SAME_AS in client/src/content/founder.js.
+const FOUNDER_SAME_AS = [
+  'https://www.linkedin.com/in/kenneth-nwankpa-aa5785218',
+  'https://www.instagram.com/official_devkay/',
+];
 const PERSON_ID = `${SITE_URL}${FOUNDER_PATH}#person`;
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 
@@ -180,7 +183,7 @@ const organizationLd = () => ({
     addressRegion: 'Rivers State',
     addressCountry: 'NG',
   },
-  founder: { '@type': 'Person', '@id': PERSON_ID, name: FOUNDER_NAME, url: `${SITE_URL}${FOUNDER_PATH}` },
+  founder: { '@type': 'Person', '@id': PERSON_ID, name: FOUNDER_NAME, url: `${SITE_URL}${FOUNDER_PATH}`, sameAs: FOUNDER_SAME_AS },
 });
 
 const personLd = () => ({

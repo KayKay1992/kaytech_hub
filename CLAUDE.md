@@ -131,7 +131,7 @@ Read-only `AuditLog` (actor, action_type, target_type/id, details, timestamp) re
 - Shared stable JSON-LD ids: Organization `https://kaytech.lt/#organization`, Person `https://kaytech.lt/kenneth-nwankpa#person` (also used by the Home prerender's Organization).
 - Copy + JSON-LD live in `client/src/content/founder.js`, mirrored in `server/utils/prerenderPages.js` (`ABOUT_*`, `FOUNDER_*`, `aboutPage`, `founderPage`) — keep in sync. Founder copy uses **only facts already on the About page**: no invented achievements, dates, awards or quotes.
 - Both routes are in the crawler prerender (vercel.json regex + `LIST_PAGES`) and the DB sitemap (`STATIC_PAGES`). The About page has exactly one H1 (the "About Us" eyebrow, styled as the badge); Our Story / Vision / Mission / founder are H2.
-- **Pending TODO:** `sameAs` is empty — add Kenneth's LinkedIn, Facebook, X and other profile URLs (both `personLd()` in founder.js and `FOUNDER_SAME_AS` in prerenderPages.js) once he provides them.
+- `sameAs` (Person + Organization.founder): LinkedIn `https://www.linkedin.com/in/kenneth-nwankpa-aa5785218`, Instagram `https://www.instagram.com/official_devkay/`. Add more later (Facebook, X) to `FOUNDER_SAME_AS` in both `client/src/content/founder.js` and `server/utils/prerenderPages.js`.
 
 ## Conventions
 - Every model that's admin-created and shown publicly (Course, ScholarshipProgram, Service, MentorshipProgram, WorkspacePlan, BlogPost) has an `image_url` field, set via the shared upload utility.
