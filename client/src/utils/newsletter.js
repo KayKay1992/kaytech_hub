@@ -1,4 +1,5 @@
 import api from '../api/axios';
+import { trackEvent } from './analytics';
 
 // Optional newsletter opt-in on registration forms. Call ONLY after the
 // registration request has succeeded and ONLY if the opt-in box was ticked.
@@ -10,5 +11,6 @@ export function subscribeAfterRegistration(email) {
   if (!email) return;
   api
     .post('/newsletter/subscribe', { email, source: 'registration', consent: true, website: '' })
+    .then(() => trackEvent('newsletter_signup', { location: 'register' }))
     .catch(() => {});
 }

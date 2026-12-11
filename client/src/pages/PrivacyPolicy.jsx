@@ -40,6 +40,7 @@ export default function PrivacyPolicy() {
           <li>To send you important updates (enrollment status, assignment deadlines, event announcements) via email or in-app notifications</li>
           <li>To improve KayTech Hub based on genuine business need — we do not sell your data or use it for unrelated advertising</li>
         </ul>
+        <p>We use Google Analytics to understand how people visit our website and to improve our service, and it uses cookies for that purpose.</p>
 
         <h2>3. How We Store Your Data</h2>
         <ul>

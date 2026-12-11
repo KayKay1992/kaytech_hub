@@ -5,6 +5,7 @@ import PageHeader from '../components/common/PageHeader';
 import Reveal from '../components/common/Reveal';
 import HoneypotField from '../components/common/HoneypotField';
 import api from '../api/axios';
+import { trackEvent } from '../utils/analytics';
 
 // Placeholder contact details — swap these for the real ones once confirmed.
 const CONTACT_EMAIL = 'hello@kaytech.lt';
@@ -29,6 +30,7 @@ export default function Contact() {
     try {
       await api.post('/contact', form);
       setSent(true);
+      if (!form.website) trackEvent('generate_lead', { lead_type: 'enquiry' });
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to send message. Please try again.');
     } finally {

@@ -140,6 +140,7 @@ Read-only `AuditLog` (actor, action_type, target_type/id, details, timestamp) re
 - Attendance is marked per physical class session, not weekly.
 - Use Mongoose `ref` for relationships (e.g. `Enrollment.cohort_id` references a `Cohort` document) — don't duplicate data across collections.
 - Google Ads tag (AW-18611995281) lives in client/index.html — do not remove or duplicate.
+- GA4 is installed **directly with gtag.js, no Google Tag Manager**: one extra `gtag('config', 'G-…')` line in client/index.html reuses the single gtag.js script loaded for the Ads tag (don't add a second script or a GTM container). Events go through `trackEvent()` in `client/src/utils/analytics.js` (`window.gtag('event', …)`, no-op if gtag is missing), called only after a successful action: `generate_lead` (`lead_type` registration/enquiry/waitlist, `course` slug), `newsletter_signup` (`location`), `whatsapp_click` (`page`). Never put personal data (names, emails, phones, messages) in event params.
 - Public site URL is https://kaytech.lt (www.kaytech.lt and kaytech-hub.vercel.app 301 to it via client/vercel.json). Never hardcode the domain: server uses `server/config/site.js` (`SITE_URL`, `ALLOWED_ORIGINS` from `FRONTEND_URL`/`CORS_ORIGINS`), client uses `client/src/config/site.js` (`VITE_SITE_URL`). Static files (robots.txt, sitemap.xml, index.html og:image) are the only literal copies.
 
 ## Environment variables (expected in `.env`, never commit this file)

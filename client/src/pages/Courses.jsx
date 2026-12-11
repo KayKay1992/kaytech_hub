@@ -52,7 +52,7 @@ export default function Courses() {
       </section>
 
       <Reveal as="section" className="section newsletter-section">
-        <NewsletterSignup variant="lead-magnet" />
+        <NewsletterSignup variant="lead-magnet" trackingLocation="courses" />
       </Reveal>
     </>
   );

@@ -1,4 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion';
+import { useLocation } from 'react-router-dom';
+import { trackEvent } from '../../utils/analytics';
 
 // Floating click-to-chat button, public pages only (mounted in PublicLayout).
 // Number comes from VITE_WHATSAPP_NUMBER so it can change without a code edit.
@@ -7,6 +9,7 @@ const STARTER_MESSAGE = "Hi! I'm interested in learning more about KayTech Hub."
 
 export default function WhatsAppButton() {
   const prefersReducedMotion = useReducedMotion();
+  const { pathname } = useLocation();
 
   if (!WHATSAPP_NUMBER) return null;
 
@@ -19,6 +22,7 @@ export default function WhatsAppButton() {
       rel="noopener noreferrer"
       className="whatsapp-fab"
       aria-label="Chat with us on WhatsApp"
+      onClick={() => trackEvent('whatsapp_click', { page: pathname })}
       initial={prefersReducedMotion ? false : { opacity: 0, scale: 0 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={prefersReducedMotion ? { duration: 0 } : { delay: 1.2, type: 'spring', stiffness: 260, damping: 18 }}

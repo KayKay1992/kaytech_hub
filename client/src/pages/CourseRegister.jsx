@@ -6,6 +6,7 @@ import PillSelect from '../components/common/PillSelect';
 import HoneypotField from '../components/common/HoneypotField';
 import api from '../api/axios';
 import { subscribeAfterRegistration } from '../utils/newsletter';
+import { trackEvent, toSlug } from '../utils/analytics';
 
 const EMPTY_FORM = {
   full_name: '', email: '', phone: '', occupation_status: '',
@@ -56,6 +57,8 @@ export default function CourseRegister() {
         cohort_id: form.cohort_id || undefined,
       });
       setSubmitted(true);
+      // Honeypot hits get a fake success from the server: don't count them.
+      if (!form.website) trackEvent('generate_lead', { lead_type: 'registration', course: toSlug(course?.title) });
       // Only after a successful registration, only if ticked. Not awaited.
       if (newsletterOptIn) subscribeAfterRegistration(form.email);
     } catch (err) {

@@ -4,6 +4,7 @@ import Reveal from '../components/common/Reveal';
 import FormPanel from '../components/common/FormPanel';
 import HoneypotField from '../components/common/HoneypotField';
 import api from '../api/axios';
+import { trackEvent } from '../utils/analytics';
 
 const EMPTY_FORM = { name: '', email: '', phone: '', website: '' };
 
@@ -46,6 +47,7 @@ export default function CourseWaitlistJoin() {
     try {
       await api.post(`/courses/${id}/waitlist`, { ...form, cohort_id: cohortId });
       setSubmitted(true);
+      if (!form.website) trackEvent('generate_lead', { lead_type: 'waitlist' });
     } catch (err) {
       setSubmitError(err.response?.data?.message || 'Failed to join the waitlist. Please try again.');
     } finally {

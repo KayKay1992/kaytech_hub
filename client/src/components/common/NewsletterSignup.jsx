@@ -2,6 +2,7 @@ import { useId, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../../api/axios';
 import HoneypotField from './HoneypotField';
+import { trackEvent } from '../../utils/analytics';
 
 const DEFAULT_COPY = {
   compact: {
@@ -31,7 +32,12 @@ const DEFAULT_COPY = {
 //   variant="card":    in-page card, theme-aware (light/dark)
 //   variant="lead-magnet": card offering the free course guide (source
 //                      defaults to "lead-magnet-course-guide")
-export default function NewsletterSignup({ source, variant = 'card', heading, text }) {
+// `trackingLocation` is the GA4 newsletter_signup location label
+// (footer|blog|landing|home|courses). Defaults to the source when that is
+// already one of those labels; pass it explicitly for the lead-magnet variant.
+const TRACKING_LOCATIONS = ['footer', 'blog', 'landing', 'home', 'courses'];
+
+export default function NewsletterSignup({ source, variant = 'card', heading, text, trackingLocation }) {
   const uid = useId();
   const [form, setForm] = useState({ email: '', consent: false, website: '' });
   const [status, setStatus] = useState('idle'); // idle | loading | success | error
@@ -68,6 +74,8 @@ export default function NewsletterSignup({ source, variant = 'card', heading, te
         website: form.website,
       });
       setStatus('success');
+      const location = trackingLocation || (TRACKING_LOCATIONS.includes(resolvedSource) ? resolvedSource : undefined);
+      if (!form.website && location) trackEvent('newsletter_signup', { location });
       setMessage(data?.message || 'Check your inbox to confirm your subscription.');
       setForm({ email: '', consent: false, website: '' });
     } catch (err) {
