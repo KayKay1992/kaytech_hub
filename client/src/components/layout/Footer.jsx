@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import NewsletterSignup from '../common/NewsletterSignup';
+import { BRAND_TAGLINE } from '../../content/founder';
 
 export default function Footer() {
   return (
@@ -8,6 +9,7 @@ export default function Footer() {
         <div className="site-footer__brand">
           <span className="site-footer__logo">KayTech Hub</span>
           <p>Academy, Hub and Space — one place to learn, grow, and work.</p>
+          <p>{BRAND_TAGLINE}</p>
         </div>
 
         <div className="site-footer__links">

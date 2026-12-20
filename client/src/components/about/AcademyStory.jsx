@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import Reveal from '../common/Reveal';
+import { BRAND_TAGLINE } from '../../content/founder';
 
 export default function AcademyStory() {
   return (
@@ -9,6 +10,7 @@ export default function AcademyStory() {
             same badge style so the wording and look don't change. */}
         <h1 className="badge about-page__h1">About Us</h1>
         <h2>Our Story</h2>
+        <p>{BRAND_TAGLINE}</p>
       </Reveal>
       <Reveal as="p" className="prose" delay={0.1}>
         KayTech Hub was born from an unlikely place: the control rooms and process

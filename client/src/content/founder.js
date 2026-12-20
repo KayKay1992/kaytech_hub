@@ -15,6 +15,13 @@ export const FOUNDER_DESCRIPTION = 'Kenneth Nwankpa is the Founder and CEO of Ka
 export const FOUNDER_PHOTO = '/images/founder-kenneth-nwankpa.jpg';
 export const FOUNDER_PHOTO_ALT = 'Kenneth Nwankpa, Founder and CEO of KayTech Hub';
 
+// Brand statements (About page + Footer). Mirrored in server/utils/prerenderPages.js.
+// Vision/Mission speak about Africa and 2035; local SEO pages stay Port Harcourt-focused.
+export const BRAND_TAGLINE = 'Learn it. Build it. Earn from it.';
+export const BRAND_PURPOSE = "To unlock Africa's talent: to turn drive into skill, skill into income, and income into the businesses that build the continent.";
+export const BRAND_VISION = 'By 2035, KayTech Hub will have trained 500,000 Africans, helped 50,000 of them earn from tech skills, and launched 5,000 tech businesses, proving that the next great tech companies are built in Africa, by Africans.';
+export const BRAND_MISSION = 'We make tech learning practical and accessible: real projects, AI-powered skills, mentorship and a place to build, until every learner can earn from what they know. We start in Port Harcourt, and we will not stop at Port Harcourt.';
+
 export const ABOUT_TITLE = 'About KayTech Hub | Tech Academy and Innovation Hub in Port Harcourt';
 export const ABOUT_DESCRIPTION = 'KayTech Hub is a tech academy and innovation hub in Port Harcourt offering hands-on courses, mentorship, business services and a co-working space.';
 
@@ -82,6 +89,7 @@ export const organizationLd = () => ({
   name: 'KayTech Hub',
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/pwa-512x512.png`,
+  slogan: BRAND_TAGLINE,
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Port Harcourt',

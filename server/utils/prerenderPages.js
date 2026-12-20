@@ -87,6 +87,13 @@ const TECH_TRAINING_FAQS = [
 // /about (organization) and /kenneth-nwankpa (person). Mirrors
 // client/src/content/founder.js and the About page components — keep in
 // sync. Founder copy uses ONLY facts already stated on the About page.
+// Brand statements (About page + Footer). Mirror of client/src/content/founder.js.
+// Vision/Mission speak about Africa and 2035; local SEO pages stay Port Harcourt-focused.
+const BRAND_TAGLINE = 'Learn it. Build it. Earn from it.';
+const BRAND_PURPOSE = "To unlock Africa's talent: to turn drive into skill, skill into income, and income into the businesses that build the continent.";
+const BRAND_VISION = 'By 2035, KayTech Hub will have trained 500,000 Africans, helped 50,000 of them earn from tech skills, and launched 5,000 tech businesses, proving that the next great tech companies are built in Africa, by Africans.';
+const BRAND_MISSION = 'We make tech learning practical and accessible: real projects, AI-powered skills, mentorship and a place to build, until every learner can earn from what they know. We start in Port Harcourt, and we will not stop at Port Harcourt.';
+
 const ABOUT_TITLE = 'About KayTech Hub | Tech Academy and Innovation Hub in Port Harcourt';
 const ABOUT_DESCRIPTION = 'KayTech Hub is a tech academy and innovation hub in Port Harcourt offering hands-on courses, mentorship, business services and a co-working space.';
 const FOUNDER_PATH = '/kenneth-nwankpa';
@@ -177,6 +184,7 @@ const organizationLd = () => ({
   image: DEFAULT_IMAGE,
   email: CONTACT_EMAIL,
   description: HOME_DESCRIPTION,
+  slogan: BRAND_TAGLINE,
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Port Harcourt',
@@ -639,13 +647,16 @@ async function aboutPage() {
     body: `${breadcrumbHtml(crumbs)}
 <h1>About Us</h1>
 <h2>Our Story</h2>
+<p>${escapeHtml(BRAND_TAGLINE)}</p>
 <p>KayTech Hub was born from an unlikely place: the control rooms and process units of one of Nigeria's largest fertilizer and petrochemical plants. Our founder, <a href="${FOUNDER_PATH}">${FOUNDER_NAME}</a>, spent years as a Process and Field Operator in heavy industry — monitoring critical systems, running PLCs and SCADA platforms, commissioning multi-million-dollar plants, and living by one unshakeable rule: precision and discipline aren't optional, they're survival.</p>
 <p>That same rigor, applied to software and AI, became the seed of KayTech Hub. What started as one engineer teaching himself to build and automate with code became a bigger question: how many other talented people in Port Harcourt have the same drive, but no accessible, practical way to build real tech skills? Not another theory-heavy course. Not a program built for Lagos or San Francisco. Something built here, for the way Port Harcourt actually works.</p>
 <p>KayTech Hub is our answer — a tech academy and innovation hub combining hands-on courses, business services, mentorship, and a physical space to build in, all under one roof, all with the same principle that shaped our founder's career: master the fundamentals, respect the process, and never stop building.</p>
+<h2>Our Purpose</h2>
+<p>${escapeHtml(BRAND_PURPOSE)}</p>
 <h2>Our Vision</h2>
-<p>To become Port Harcourt's leading innovation hub — a place where anyone, regardless of background, can gain the practical tech and creative skills to build a career, start a business, or bring an idea to life.</p>
+<p>${escapeHtml(BRAND_VISION)}</p>
 <h2>Our Mission</h2>
-<p>To equip individuals and businesses in Port Harcourt and beyond with practical, industry-relevant skills in technology, design, and digital business — through hands-on training, mentorship, and a supportive community — while helping local businesses grow through hands-on services and AI-powered solutions.</p>
+<p>${escapeHtml(BRAND_MISSION)}</p>
 <h2><a href="${FOUNDER_PATH}">${FOUNDER_NAME}</a>, Founder &amp; CEO</h2>
 <img src="${FOUNDER_PHOTO}" alt="${escapeHtml(FOUNDER_PHOTO_ALT)}" width="640" height="962" loading="lazy" />
 <p>${escapeHtml(FOUNDER_SECTIONS[0][1][0])}</p>
