@@ -13,6 +13,8 @@
   --color-surface: var(--color-white);
   --color-surface-dark: var(--color-navy);
   --color-text: var(--color-navy);
+  /* Menu / drawer-toggle icons on theme-following backgrounds. */
+  --color-icon: var(--color-navy);
   --color-text-muted: var(--color-slate);
   --color-border: #e2e4ee;
 
@@ -52,6 +54,7 @@
   --color-surface: #1c2142;
   --color-surface-dark: #0a0c1a;
   --color-text: #eef0fa;
+  --color-icon: var(--color-cloud);
   --color-text-muted: #9aa1c2;
   --color-border: #2a2f52;
   --shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
@@ -399,6 +402,7 @@ a:hover { color: var(--color-amber); }
   background: transparent;
   cursor: pointer;
   flex-shrink: 0;
+  color: var(--color-icon);
 }
 @media (min-width: 1081px) {
   .site-header__menu-toggle { display: none; }
@@ -407,7 +411,7 @@ a:hover { color: var(--color-amber); }
   display: block;
   height: 2.5px;
   border-radius: 2px;
-  background: var(--color-navy);
+  background: currentColor;
 }
 
 /* Mobile drawer — right-side slide-in, same mechanics as the dashboard
@@ -454,7 +458,7 @@ a:hover { color: var(--color-amber); }
     background: transparent;
     font-size: 1.6rem;
     line-height: 1;
-    color: var(--color-text-muted);
+    color: var(--color-icon);
     cursor: pointer;
     padding: 0 4px;
   }
@@ -1456,7 +1460,7 @@ a:hover { color: var(--color-amber); }
   flex-shrink: 0;
   border: none;
   background: transparent;
-  color: var(--color-white);
+  color: var(--color-cloud); /* always-navy sidebar: light in both themes */
   cursor: pointer;
   padding: 4px;
   border-radius: 8px;
@@ -1650,7 +1654,7 @@ a:hover { color: var(--color-amber); }
   padding: 0;
   border: none;
   background: transparent;
-  color: var(--color-text);
+  color: var(--color-icon);
   cursor: pointer;
   border-radius: 8px;
   flex-shrink: 0;
