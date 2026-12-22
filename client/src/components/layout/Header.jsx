@@ -133,10 +133,11 @@ export default function Header() {
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
       <div className="site-header__inner">
         <Link to="/" className="site-header__logo" onClick={closeMenu}>
-          <span className="site-header__logo-icon">
-            <span /><span /><span />
-          </span>
-          <span className="site-header__logo-text">Kay<span>Tech Hub</span></span>
+          {/* Header is white in light theme, dark surface in dark theme. Both
+              logos are in the HTML and CSS keyed on <html data-theme> (set
+              before first paint in index.html) shows the right one: no flash. */}
+          <img src="/brand/kaytech-logo-wide-light.svg" alt="KayTech Hub" width="148" height="34" className="site-header__logo-img site-header__logo-img--light" />
+          <img src="/brand/kaytech-logo-wide-dark.svg" alt="KayTech Hub" width="148" height="34" className="site-header__logo-img site-header__logo-img--dark" />
         </Link>
 
         {/* Desktop (>=1081px): primary links inline + More dropdown + auth buttons */}

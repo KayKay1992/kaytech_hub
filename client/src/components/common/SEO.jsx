@@ -4,7 +4,9 @@ import { useLocation } from 'react-router-dom';
 import { SITE_URL } from '../../config/site';
 
 const SITE_NAME = 'KayTech Hub';
-const DEFAULT_IMAGE = `${SITE_URL}/og-image.png`;
+// ?v=2 busts social-network caches of the old share image.
+const DEFAULT_IMAGE = `${SITE_URL}/og-image.png?v=2`;
+const DEFAULT_IMAGE_ALT = 'KayTech Hub: Learn it. Build it. Earn from it.';
 
 // index.html carries baseline <title>/description/OG tags marked
 // data-static-seo for pages that don't render <SEO>. Under React 19,
@@ -81,6 +83,10 @@ export default function SEO({ title, titleOverride, description, image, type = '
       <meta property="og:title" content={fullTitle} />
       {description && <meta property="og:description" content={description} />}
       <meta property="og:image" content={resolvedImage} />
+      {/* Size/alt are only known for the default image, not page covers. */}
+      {!image && <meta property="og:image:width" content="1200" />}
+      {!image && <meta property="og:image:height" content="630" />}
+      {!image && <meta property="og:image:alt" content={DEFAULT_IMAGE_ALT} />}
       <meta property="og:url" content={canonicalUrl} />
 
       <meta name="twitter:card" content="summary_large_image" />

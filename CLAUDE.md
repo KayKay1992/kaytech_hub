@@ -134,6 +134,16 @@ Read-only `AuditLog` (actor, action_type, target_type/id, details, timestamp) re
 - **Brand statements** (`BRAND_TAGLINE` / `BRAND_PURPOSE` / `BRAND_VISION` / `BRAND_MISSION` in `founder.js`, mirrored in prerenderPages.js): the vision and mission mention Africa and 2035 targets (500,000 trained, 50,000 earning, 5,000 businesses), but local SEO pages (Port Harcourt landing page, courses, blog, Home, page titles/descriptions) stay Port Harcourt-focused. The 2035 numbers are never put in structured data; Organization JSON-LD only gets `slogan` (the tagline).
 - `sameAs` (Person + Organization.founder): LinkedIn `https://www.linkedin.com/in/kenneth-nwankpa-aa5785218`, Instagram `https://www.instagram.com/official_devkay/`. Add more later (Facebook, X) to `FOUNDER_SAME_AS` in both `client/src/content/founder.js` and `server/utils/prerenderPages.js`.
 
+## Brand assets — logo pack in `client/public/brand/`
+Palette: Ink Navy `#10142B`, Signal Amber `#FFB020`, Circuit Teal `#2DD4BF`, Cloud `#F5F6FA`, Slate `#5B6072`.
+- `kaytech-logo-wide-light.svg` / `-dark.svg` (one line): site header (light theme / dark theme, both in the HTML, CSS on `html[data-theme]` picks one, no flash). `kaytech-logo-wide-light.png`: HTML email header (`server/utils/email.js`, absolute URL, PNG because email clients don't reliably show SVG).
+- `kaytech-logo-primary-dark.svg` (two lines): footer (Ink Navy in both themes). `-light` / PNG versions: light backgrounds, places that can't use SVG, documents.
+- `kaytech-icon-dark.svg` (the K alone): dashboard sidebar mark (also the collapsed rail), PageLoader, `offline.html`.
+- `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`: copied to `client/public/` root, linked in `index.html` with `?v=2`. `kaytech-icon-192/512.png` (purpose `any`) + `icon-maskable-192/512.png` (purpose `maskable`, separate entries, never "any maskable"): PWA manifest in `client/vite.config.js`. `kaytech-icon-512.png`: Organization JSON-LD `logo` (client `founder.js` + server `prerenderPages.js`, keep in sync).
+- `og-image.png` (1200×630): copied to `client/public/og-image.png`, default `og:image`/`twitter:image` as `https://kaytech.lt/og-image.png?v=2` (index.html, `SEO.jsx`, prerender). Bump `?v=` when the image changes.
+- Unused print/one-colour variants (`*-navy`, `*-white`, `kaytech-app-icon`) are excluded from the service-worker precache (`globIgnores`) but still served.
+- Rules: dark logos on dark backgrounds, light logos on light ones. Never stretch, recolour or re-type the logo; set width/height in the right aspect ratio. The K in the logo is the first letter of the name, so **never place the K icon next to the full logo**. File names aren't hashed: never give `/brand/*` immutable cache headers.
+
 ## Conventions
 - Every model that's admin-created and shown publicly (Course, ScholarshipProgram, Service, MentorshipProgram, WorkspacePlan, BlogPost) has an `image_url` field, set via the shared upload utility.
 - No video anywhere in this app. Lessons use notes (PDF), resources (links/files), and coding exercises — not video.

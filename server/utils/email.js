@@ -33,7 +33,7 @@ const safeSend = async (payload) => {
 const wrapEmail = (bodyHtml) => `
   <div style="font-family: sans-serif; max-width: 480px; margin: 0 auto; color: #10142B;">
     <div style="padding: 20px 0; border-bottom: 3px solid #FFB020;">
-      <span style="font-size: 20px; font-weight: 700;">KayTech Hub</span>
+      <img src="${SITE_URL}/brand/kaytech-logo-wide-light.png" width="160" height="37" alt="KayTech Hub" style="display: block; border: 0; height: 37px; width: 160px;" />
     </div>
     <div style="padding: 24px 0;">
       ${bodyHtml}

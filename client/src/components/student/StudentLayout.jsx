@@ -48,5 +48,5 @@ export default function StudentLayout() {
     ? [...BASE_NAV_GROUPS, { label: 'Community', items: communityItems }]
     : BASE_NAV_GROUPS;
 
-  return <DashboardLayout navGroups={navGroups} brandLabel="KayTech Student" notificationsBasePath="/student" />;
+  return <DashboardLayout navGroups={navGroups} brandLabel="Student" notificationsBasePath="/student" />;
 }

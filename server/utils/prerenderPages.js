@@ -21,7 +21,11 @@ const { markdownToHtml, escapeHtml } = require('./markdownToHtml');
 const SITE_NAME = 'KayTech Hub';
 const CONTACT_EMAIL = 'hello@kaytech.lt';
 const DEFAULT_IMAGE = `${SITE_URL}/og-image.png`;
-const LOGO = `${SITE_URL}/pwa-512x512.png`;
+// og:image/twitter:image only: ?v=2 busts social-network caches of the old
+// share image (JSON-LD keeps DEFAULT_IMAGE).
+const OG_IMAGE = `${SITE_URL}/og-image.png?v=2`;
+const OG_IMAGE_ALT = 'KayTech Hub: Learn it. Build it. Earn from it.';
+const LOGO = `${SITE_URL}/brand/kaytech-icon-512.png`;
 const HOME_TITLE = 'KayTech Hub | Tech Academy & Innovation Hub — Port Harcourt';
 const HOME_DESCRIPTION = 'Practical, job-ready tech courses, business mentorship, and a co-working space in Port Harcourt — with AI skills built into every course.';
 const DURATION_ORDER = ['day', 'week', 'month', 'year'];
@@ -243,7 +247,12 @@ const NAV = [
 
 function renderDocument({ title, description, path, image, type = 'website', jsonLd = [], body, noindex = false }) {
   const url = absUrl(path === '/' ? '/' : path.replace(/\/+$/, ''));
-  const ogImage = image ? absUrl(image) : DEFAULT_IMAGE;
+  const ogImage = image ? absUrl(image) : OG_IMAGE;
+  // Size/alt are only known for the default image, not page covers.
+  const ogImageMeta = image ? '' : `
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="${escapeHtml(OG_IMAGE_ALT)}" />`;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -252,12 +261,12 @@ function renderDocument({ title, description, path, image, type = 'website', jso
 <title>${escapeHtml(title)}</title>
 <meta name="description" content="${escapeHtml(description)}" />
 ${noindex ? '<meta name="robots" content="noindex" />' : `<link rel="canonical" href="${escapeHtml(url)}" />`}
-<link rel="icon" href="/favicon.ico" />
+<link rel="icon" href="/favicon.ico?v=2" sizes="any" />
 <meta property="og:type" content="${type}" />
 <meta property="og:site_name" content="${SITE_NAME}" />
 <meta property="og:title" content="${escapeHtml(title)}" />
 <meta property="og:description" content="${escapeHtml(description)}" />
-<meta property="og:image" content="${escapeHtml(ogImage)}" />
+<meta property="og:image" content="${escapeHtml(ogImage)}" />${ogImageMeta}
 <meta property="og:url" content="${escapeHtml(url)}" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="${escapeHtml(title)}" />

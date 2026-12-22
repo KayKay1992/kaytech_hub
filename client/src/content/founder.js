@@ -88,7 +88,7 @@ export const organizationLd = () => ({
   '@id': ORGANIZATION_ID,
   name: 'KayTech Hub',
   url: `${SITE_URL}/`,
-  logo: `${SITE_URL}/pwa-512x512.png`,
+  logo: `${SITE_URL}/brand/kaytech-icon-512.png`,
   slogan: BRAND_TAGLINE,
   address: {
     '@type': 'PostalAddress',

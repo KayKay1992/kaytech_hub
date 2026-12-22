@@ -8,13 +8,7 @@ export default function PageLoader({ fullScreen = false }) {
   return (
     <div className={`page-loader${fullScreen ? ' page-loader--full' : ''}`} role="status" aria-live="polite">
       <span className="page-loader__mark">
-        <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true">
-          <g stroke="#FFB020" strokeWidth="9" strokeLinecap="square" fill="none">
-            <line x1="22" y1="16" x2="22" y2="48" />
-            <line x1="22" y1="32" x2="46" y2="14" />
-            <line x1="22" y1="32" x2="46" y2="50" />
-          </g>
-        </svg>
+        <img src="/brand/kaytech-icon-dark.svg" alt="" width="25" height="30" />
       </span>
       <span className="page-loader__label">Loading</span>
     </div>

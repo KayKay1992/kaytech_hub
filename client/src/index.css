@@ -303,28 +303,11 @@ a:hover { color: var(--color-amber); }
   margin-right: auto;
   flex-shrink: 0;
 }
-.site-header__logo-icon {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.site-header__logo-icon span {
-  display: block;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--color-amber);
-}
-.site-header__logo-icon span:nth-child(1) { width: 10px; }
-.site-header__logo-icon span:nth-child(2) { width: 16px; }
-.site-header__logo-icon span:nth-child(3) { width: 22px; }
-.site-header__logo-text {
-  font-family: var(--font-heading);
-  font-weight: 600;
-  font-size: 1.3rem;
-  color: var(--color-text);
-  white-space: nowrap;
-}
-.site-header__logo-text span { color: var(--color-amber); font-weight: 500; }
+.site-header__logo-img { display: block; height: 34px; width: auto; }
+/* Light header -> navy-text logo; dark header -> light-text logo. */
+.site-header__logo-img--dark { display: none; }
+:root[data-theme='dark'] .site-header__logo-img--light { display: none; }
+:root[data-theme='dark'] .site-header__logo-img--dark { display: block; }
 
 /* Desktop-only nav + actions — hidden until there's genuinely room */
 .site-header__nav-desktop,
@@ -648,7 +631,7 @@ a:hover { color: var(--color-amber); }
   gap: 40px;
   flex-wrap: wrap;
 }
-.site-footer__logo { font-weight: 600; font-size: 1.2rem; color: #fff; font-family: var(--font-heading); }
+.site-footer__logo { display: block; height: 56px; width: auto; }
 .site-footer__brand p { max-width: 320px; margin-top: 8px; color: rgba(255, 255, 255, 0.55); }
 .site-footer__links { display: flex; gap: 48px; }
 .site-footer__links h4 {
@@ -1456,15 +1439,8 @@ a:hover { color: var(--color-amber); }
   flex-shrink: 0;
   width: 30px;
   height: 30px;
-  border-radius: 9px;
-  background: var(--color-amber);
-  color: var(--color-navy);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 0.95rem;
+  display: block;
+  object-fit: contain;
 }
 .dashboard-sidebar__wordmark {
   font-family: var(--font-heading);

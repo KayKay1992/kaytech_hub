@@ -100,5 +100,5 @@ const ADMIN_NAV_GROUPS = [
 ];
 
 export default function AdminLayout() {
-  return <DashboardLayout navGroups={ADMIN_NAV_GROUPS} brandLabel="KayTech Admin" />;
+  return <DashboardLayout navGroups={ADMIN_NAV_GROUPS} brandLabel="Admin" />;
 }

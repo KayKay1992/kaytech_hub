@@ -7,7 +7,8 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="site-footer__inner">
         <div className="site-footer__brand">
-          <span className="site-footer__logo">KayTech Hub</span>
+          {/* Footer is Ink Navy in both themes, so always the dark-background logo. */}
+          <img src="/brand/kaytech-logo-primary-dark.svg" alt="KayTech Hub" width="173" height="56" className="site-footer__logo" loading="lazy" />
           <p>Academy, Hub and Space — one place to learn, grow, and work.</p>
           <p>{BRAND_TAGLINE}</p>
         </div>

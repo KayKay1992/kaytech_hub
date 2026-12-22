@@ -26,7 +26,8 @@ export default function DashboardSidebar({ navGroups, brandLabel, open, onClose,
     <aside className={`dashboard-sidebar${open ? ' is-open' : ''}${collapsed ? ' is-collapsed' : ''}`}>
       <div className="dashboard-sidebar__header">
         <div className="dashboard-sidebar__brand">
-          <span className="dashboard-sidebar__mark">K</span>
+          {/* K icon only (the sidebar is always Ink Navy): it stays visible when collapsed. */}
+          <img src="/brand/kaytech-icon-dark.svg" alt="" width="25" height="30" className="dashboard-sidebar__mark" />
           <span className="dashboard-sidebar__wordmark">{brandLabel}</span>
         </div>
         <button type="button" className="dashboard-sidebar__close" aria-label="Close menu" onClick={onClose}>

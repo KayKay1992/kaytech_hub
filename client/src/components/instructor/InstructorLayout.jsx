@@ -33,5 +33,5 @@ const INSTRUCTOR_NAV_GROUPS = [
 ];
 
 export default function InstructorLayout() {
-  return <DashboardLayout navGroups={INSTRUCTOR_NAV_GROUPS} brandLabel="KayTech Instructor" notificationsBasePath="/instructor" />;
+  return <DashboardLayout navGroups={INSTRUCTOR_NAV_GROUPS} brandLabel="Instructor" notificationsBasePath="/instructor" />;
 }
